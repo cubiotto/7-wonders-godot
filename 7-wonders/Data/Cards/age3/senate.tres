@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/SENATE.jpg" id="1_0c66p"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_o33k0"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_rl4c1"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_e43pw"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_4ojfs"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_1ge2q"]
+
+[sub_resource type="Resource" id="Resource_1q8wk"]
+script = ExtResource("2_o33k0")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_sdkg5"]
+script = ExtResource("2_o33k0")
+type = 2
+
+[sub_resource type="Resource" id="Resource_j2r5v"]
+script = ExtResource("2_o33k0")
+type = 1
+
+[sub_resource type="Resource" id="Resource_0l74o"]
+script = ExtResource("3_rl4c1")
+resources = Array[ExtResource("2_o33k0")]([SubResource("Resource_1q8wk"), SubResource("Resource_sdkg5"), SubResource("Resource_j2r5v")])
+
+[sub_resource type="Resource" id="Resource_jwkfh"]
+script = ExtResource("5_4ojfs")
+points = 6
+description = "Grants 6 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_1ge2q")
+id = &"senate"
+title = "Senate"
+age = 3
+color = 2
+art = ExtResource("1_0c66p")
+cost = SubResource("Resource_0l74o")
+chain_from = Array[StringName]([&"library"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_e43pw")]([SubResource("Resource_jwkfh")])

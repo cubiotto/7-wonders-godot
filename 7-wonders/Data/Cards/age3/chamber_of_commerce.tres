@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/CHAMBER_OF_COMMERCE.jpg" id="1_gs1sw"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_il8sn"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_qot5j"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_tvr2i"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_24er8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_cs5cp"]
+
+[sub_resource type="Resource" id="Resource_r7bn4"]
+script = ExtResource("2_il8sn")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_2eud5"]
+script = ExtResource("2_il8sn")
+type = 5
+
+[sub_resource type="Resource" id="Resource_1fra4"]
+script = ExtResource("3_qot5j")
+resources = Array[ExtResource("2_il8sn")]([SubResource("Resource_r7bn4"), SubResource("Resource_2eud5")])
+
+[sub_resource type="Resource" id="Resource_tj8c8"]
+script = ExtResource("5_24er8")
+colors = Array[int]([1])
+coins_per_card = 2
+points_per_card = 2
+description = "When built, grants 2 coins per grey card in your city. At the end of the game, 2 VP per grey card."
+
+[resource]
+script = ExtResource("6_cs5cp")
+id = &"chamber_of_commerce"
+title = "Chamber of Commerce"
+age = 3
+color = 3
+art = ExtResource("1_gs1sw")
+cost = SubResource("Resource_1fra4")
+copies_at_player_counts = Array[int]([4, 6])
+effects = Array[ExtResource("4_tvr2i")]([SubResource("Resource_tj8c8")])

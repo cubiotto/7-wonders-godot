@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Gizah_day_side.webp" id="1_hbned"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_ogaxk"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_ryfv1"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_jjd7x"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_w6e54"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_1v8fv"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_hnppg"]
+
+[sub_resource type="Resource" id="Resource_u64cd"]
+script = ExtResource("4_jjd7x")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_st0m3"]
+script = ExtResource("5_w6e54")
+resources = Array[ExtResource("4_jjd7x")]([SubResource("Resource_u64cd")])
+
+[sub_resource type="Resource" id="Resource_pjct1"]
+script = ExtResource("7_hnppg")
+points = 3
+description = "Grants 3 VP."
+
+[sub_resource type="Resource" id="Resource_qx4kr"]
+script = ExtResource("3_ryfv1")
+cost = SubResource("Resource_st0m3")
+effects = Array[ExtResource("6_1v8fv")]([SubResource("Resource_pjct1")])
+
+[sub_resource type="Resource" id="Resource_vw1oi"]
+script = ExtResource("4_jjd7x")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_vrdog"]
+script = ExtResource("4_jjd7x")
+type = 6
+
+[sub_resource type="Resource" id="Resource_n2wbo"]
+script = ExtResource("5_w6e54")
+resources = Array[ExtResource("4_jjd7x")]([SubResource("Resource_vw1oi"), SubResource("Resource_vrdog")])
+
+[sub_resource type="Resource" id="Resource_t06oe"]
+script = ExtResource("7_hnppg")
+points = 5
+description = "Grants 5 VP."
+
+[sub_resource type="Resource" id="Resource_kajmj"]
+script = ExtResource("3_ryfv1")
+cost = SubResource("Resource_n2wbo")
+effects = Array[ExtResource("6_1v8fv")]([SubResource("Resource_t06oe")])
+
+[sub_resource type="Resource" id="Resource_gefp5"]
+script = ExtResource("4_jjd7x")
+type = 2
+amount = 4
+
+[sub_resource type="Resource" id="Resource_1qfq6"]
+script = ExtResource("5_w6e54")
+resources = Array[ExtResource("4_jjd7x")]([SubResource("Resource_gefp5")])
+
+[sub_resource type="Resource" id="Resource_nvma3"]
+script = ExtResource("7_hnppg")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_ufr7d"]
+script = ExtResource("3_ryfv1")
+cost = SubResource("Resource_1qfq6")
+effects = Array[ExtResource("6_1v8fv")]([SubResource("Resource_nvma3")])
+
+[resource]
+script = ExtResource("2_ogaxk")
+id = &"gizah_a"
+asset_name = "Gizah"
+city_name = "The Pyramids of Giza"
+art = ExtResource("1_hbned")
+starting_resource = 2
+stages = Array[ExtResource("3_ryfv1")]([SubResource("Resource_qx4kr"), SubResource("Resource_kajmj"), SubResource("Resource_ufr7d")])

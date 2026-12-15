@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/JUSTINIAN.jpg" id="1_4x8eu"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_ap0yf"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/colour_set_score_effect.gd" id="3_vhwvs"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_alqvs"]
+
+[sub_resource type="Resource" id="Resource_7sqkr"]
+script = ExtResource("3_vhwvs")
+colors = Array[int]([2, 4, 5])
+points_per_set = 3
+description = "At game end, 3 victory points for each set of a blue, a red and a green card."
+
+[resource]
+script = ExtResource("4_alqvs")
+id = &"justinian"
+title = "Justinian"
+art = ExtResource("1_4x8eu")
+cost = 3
+effects = Array[ExtResource("2_ap0yf")]([SubResource("Resource_7sqkr")])

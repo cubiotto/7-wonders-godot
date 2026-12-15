@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/BUILDERS_GUILD.jpg" id="1_cf4tm"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_kc5to"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_ci1u7"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_jumwr"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_wonder_stage_score_effect.gd" id="5_wbsak"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ak8dn"]
+
+[sub_resource type="Resource" id="Resource_2ynsw"]
+script = ExtResource("2_kc5to")
+type = 2
+amount = 3
+
+[sub_resource type="Resource" id="Resource_5l3n3"]
+script = ExtResource("2_kc5to")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_ryieq"]
+script = ExtResource("2_kc5to")
+type = 4
+
+[sub_resource type="Resource" id="Resource_rj7yd"]
+script = ExtResource("3_ci1u7")
+resources = Array[ExtResource("2_kc5to")]([SubResource("Resource_2ynsw"), SubResource("Resource_5l3n3"), SubResource("Resource_ryieq")])
+
+[sub_resource type="Resource" id="Resource_vg1iv"]
+script = ExtResource("5_wbsak")
+scope = 2
+points_per_stage = 1
+description = "Grants 1 VP per wonder stage built by you and your two neighbours."
+
+[resource]
+script = ExtResource("6_ak8dn")
+id = &"builders_guild"
+title = "Builders Guild"
+age = 3
+color = 6
+art = ExtResource("1_cf4tm")
+cost = SubResource("Resource_rj7yd")
+effects = Array[ExtResource("4_jumwr")]([SubResource("Resource_vg1iv")])

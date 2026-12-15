@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Halikarnassos_day_side.webp" id="1_frpbs"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_jyp1y"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_ead33"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_q51sr"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_giae6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_kmpms"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_n8rl0"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/free_build_effect.gd" id="8_vryuy"]
+
+[sub_resource type="Resource" id="Resource_cwbff"]
+script = ExtResource("4_q51sr")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_k1fq2"]
+script = ExtResource("5_giae6")
+resources = Array[ExtResource("4_q51sr")]([SubResource("Resource_cwbff")])
+
+[sub_resource type="Resource" id="Resource_ukng8"]
+script = ExtResource("7_n8rl0")
+points = 3
+description = "Grants 3 VP."
+
+[sub_resource type="Resource" id="Resource_j1o33"]
+script = ExtResource("3_ead33")
+cost = SubResource("Resource_k1fq2")
+effects = Array[ExtResource("6_kmpms")]([SubResource("Resource_ukng8")])
+
+[sub_resource type="Resource" id="Resource_t187g"]
+script = ExtResource("4_q51sr")
+type = 4
+
+[sub_resource type="Resource" id="Resource_rhnji"]
+script = ExtResource("4_q51sr")
+type = 5
+
+[sub_resource type="Resource" id="Resource_3mwrt"]
+script = ExtResource("5_giae6")
+resources = Array[ExtResource("4_q51sr")]([SubResource("Resource_t187g"), SubResource("Resource_rhnji")])
+
+[sub_resource type="Resource" id="Resource_kgj8c"]
+script = ExtResource("8_vryuy")
+source = 1
+description = "At the end of this turn, build one card of your choice from the discard pile for free."
+
+[sub_resource type="Resource" id="Resource_lm4ke"]
+script = ExtResource("3_ead33")
+cost = SubResource("Resource_3mwrt")
+effects = Array[ExtResource("6_kmpms")]([SubResource("Resource_kgj8c")])
+
+[sub_resource type="Resource" id="Resource_cppcc"]
+script = ExtResource("4_q51sr")
+type = 2
+amount = 3
+
+[sub_resource type="Resource" id="Resource_d0m28"]
+script = ExtResource("5_giae6")
+resources = Array[ExtResource("4_q51sr")]([SubResource("Resource_cppcc")])
+
+[sub_resource type="Resource" id="Resource_sxdht"]
+script = ExtResource("7_n8rl0")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_m7wr7"]
+script = ExtResource("3_ead33")
+cost = SubResource("Resource_d0m28")
+effects = Array[ExtResource("6_kmpms")]([SubResource("Resource_sxdht")])
+
+[resource]
+script = ExtResource("2_jyp1y")
+id = &"halikarnassos_a"
+asset_name = "Halikarnassos"
+city_name = "The Mausoleum of Halicarnassus"
+art = ExtResource("1_frpbs")
+starting_resource = 6
+stages = Array[ExtResource("3_ead33")]([SubResource("Resource_j1o33"), SubResource("Resource_lm4ke"), SubResource("Resource_m7wr7")])

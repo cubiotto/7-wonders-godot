@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/BILKIS.jpg" id="1_1undf"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_ldxg8"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/bank_resource_effect.gd" id="3_sjr45"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_xr0k7"]
+
+[sub_resource type="Resource" id="Resource_fpvw7"]
+script = ExtResource("3_sjr45")
+description = "Once a turn, buy any one resource from the bank for 1 coin."
+
+[resource]
+script = ExtResource("4_xr0k7")
+id = &"bilkis"
+title = "Bilkis"
+art = ExtResource("1_1undf")
+cost = 4
+effects = Array[ExtResource("2_ldxg8")]([SubResource("Resource_fpvw7")])

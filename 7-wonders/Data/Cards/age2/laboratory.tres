@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/LABORATORY.jpg" id="1_rjky2"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_grhy8"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_ulb8q"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_wnlo2"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_w1hfm"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_jecg4"]
+
+[sub_resource type="Resource" id="Resource_dtfqf"]
+script = ExtResource("2_grhy8")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_2mspu"]
+script = ExtResource("2_grhy8")
+type = 5
+
+[sub_resource type="Resource" id="Resource_1tjuo"]
+script = ExtResource("3_ulb8q")
+resources = Array[ExtResource("2_grhy8")]([SubResource("Resource_dtfqf"), SubResource("Resource_2mspu")])
+
+[sub_resource type="Resource" id="Resource_7ygjo"]
+script = ExtResource("5_w1hfm")
+symbol = 2
+description = "Grants 1 Gear."
+
+[resource]
+script = ExtResource("6_jecg4")
+id = &"laboratory"
+title = "Laboratory"
+age = 2
+color = 5
+art = ExtResource("1_rjky2")
+cost = SubResource("Resource_1tjuo")
+chain_from = Array[StringName]([&"workshop"])
+chains_to = Array[StringName]([&"siege_workshop", &"observatory"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_wnlo2")]([SubResource("Resource_7ygjo")])

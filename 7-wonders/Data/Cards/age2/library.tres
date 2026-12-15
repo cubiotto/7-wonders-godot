@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/LIBRARY.jpg" id="1_axgw6"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_dhabt"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_o1ksf"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_wqqo3"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_qc18n"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_gxsvu"]
+
+[sub_resource type="Resource" id="Resource_1thw1"]
+script = ExtResource("2_dhabt")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_qidru"]
+script = ExtResource("2_dhabt")
+type = 6
+
+[sub_resource type="Resource" id="Resource_81tkw"]
+script = ExtResource("3_o1ksf")
+resources = Array[ExtResource("2_dhabt")]([SubResource("Resource_1thw1"), SubResource("Resource_qidru")])
+
+[sub_resource type="Resource" id="Resource_p27e3"]
+script = ExtResource("5_qc18n")
+description = "Grants 1 Tablet."
+
+[resource]
+script = ExtResource("6_gxsvu")
+id = &"library"
+title = "Library"
+age = 2
+color = 5
+art = ExtResource("1_axgw6")
+cost = SubResource("Resource_81tkw")
+chain_from = Array[StringName]([&"scriptorium"])
+chains_to = Array[StringName]([&"senate", &"university"])
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_wqqo3")]([SubResource("Resource_p27e3")])

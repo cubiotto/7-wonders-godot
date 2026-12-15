@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/SAWMILL.jpg" id="1_gvkn7"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_mp4uf"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_i4mbr"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_d6urp"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_vyneq"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_wijtj"]
+
+[sub_resource type="Resource" id="Resource_wylfq"]
+script = ExtResource("3_i4mbr")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_a0dmv"]
+script = ExtResource("2_mp4uf")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_jircb"]
+script = ExtResource("5_vyneq")
+resources = Array[ExtResource("2_mp4uf")]([SubResource("Resource_a0dmv")])
+description = "Produces 2 Wood."
+
+[resource]
+script = ExtResource("6_wijtj")
+id = &"sawmill"
+title = "Sawmill"
+age = 2
+art = ExtResource("1_gvkn7")
+cost = SubResource("Resource_wylfq")
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_d6urp")]([SubResource("Resource_jircb")])

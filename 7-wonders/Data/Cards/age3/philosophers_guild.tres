@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/PHILOSOPHERS_GUILD.jpg" id="1_7moap"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_w1rtn"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_d463l"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_5a5xq"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_sk33c"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_fjp5h"]
+
+[sub_resource type="Resource" id="Resource_fm5ex"]
+script = ExtResource("2_w1rtn")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_vnsuh"]
+script = ExtResource("2_w1rtn")
+type = 5
+
+[sub_resource type="Resource" id="Resource_mgf5v"]
+script = ExtResource("2_w1rtn")
+type = 6
+
+[sub_resource type="Resource" id="Resource_wplq3"]
+script = ExtResource("3_d463l")
+resources = Array[ExtResource("2_w1rtn")]([SubResource("Resource_fm5ex"), SubResource("Resource_vnsuh"), SubResource("Resource_mgf5v")])
+
+[sub_resource type="Resource" id="Resource_hkqjg"]
+script = ExtResource("5_sk33c")
+colors = Array[int]([5])
+scope = 1
+points_per_card = 1
+description = "Grants 1 VP per green card in your two neighbours' cities."
+
+[resource]
+script = ExtResource("6_fjp5h")
+id = &"philosophers_guild"
+title = "Philosophers Guild"
+age = 3
+color = 6
+art = ExtResource("1_7moap")
+cost = SubResource("Resource_wplq3")
+effects = Array[ExtResource("4_5a5xq")]([SubResource("Resource_hkqjg")])

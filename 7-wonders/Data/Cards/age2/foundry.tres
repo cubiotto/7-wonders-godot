@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/FOUNDRY.jpg" id="1_rpivg"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_uwm7v"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_0ijy1"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_kpp23"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_m3b0s"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_1ii5d"]
+
+[sub_resource type="Resource" id="Resource_t2jsg"]
+script = ExtResource("3_0ijy1")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_7s02k"]
+script = ExtResource("2_uwm7v")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_wm2yg"]
+script = ExtResource("5_m3b0s")
+resources = Array[ExtResource("2_uwm7v")]([SubResource("Resource_7s02k")])
+description = "Produces 2 Ore."
+
+[resource]
+script = ExtResource("6_1ii5d")
+id = &"foundry"
+title = "Foundry"
+age = 2
+art = ExtResource("1_rpivg")
+cost = SubResource("Resource_t2jsg")
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_kpp23")]([SubResource("Resource_wm2yg")])

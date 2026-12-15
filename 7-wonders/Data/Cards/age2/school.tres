@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/SCHOOL.jpg" id="1_eu7jp"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_0vath"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_mjt5y"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_jcuyy"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_cc07g"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_h7xtd"]
+
+[sub_resource type="Resource" id="Resource_g5lrv"]
+script = ExtResource("2_0vath")
+type = 3
+
+[sub_resource type="Resource" id="Resource_rxi8n"]
+script = ExtResource("2_0vath")
+type = 5
+
+[sub_resource type="Resource" id="Resource_7k161"]
+script = ExtResource("3_mjt5y")
+resources = Array[ExtResource("2_0vath")]([SubResource("Resource_g5lrv"), SubResource("Resource_rxi8n")])
+
+[sub_resource type="Resource" id="Resource_bq3bw"]
+script = ExtResource("5_cc07g")
+description = "Grants 1 Tablet."
+
+[resource]
+script = ExtResource("6_h7xtd")
+id = &"school"
+title = "School"
+age = 2
+color = 5
+art = ExtResource("1_eu7jp")
+cost = SubResource("Resource_7k161")
+chains_to = Array[StringName]([&"academy", &"study"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_jcuyy")]([SubResource("Resource_bq3bw")])

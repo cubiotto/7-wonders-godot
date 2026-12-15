@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/AMYTIS.jpg" id="1_on02n"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_uq5bh"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_wonder_stage_score_effect.gd" id="3_xlbrm"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_yfnlo"]
+
+[sub_resource type="Resource" id="Resource_1dnrr"]
+script = ExtResource("3_xlbrm")
+points_per_stage = 2
+description = "At game end, 2 victory points for each wonder stage you have built."
+
+[resource]
+script = ExtResource("4_yfnlo")
+id = &"amytis"
+title = "Amytis"
+art = ExtResource("1_on02n")
+cost = 4
+effects = Array[ExtResource("2_uq5bh")]([SubResource("Resource_1dnrr")])

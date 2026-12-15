@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/SPIES_GUILD.jpg" id="1_iyk8y"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_t443b"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_snin1"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_5pnaw"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_o1dlm"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_88nxm"]
+
+[sub_resource type="Resource" id="Resource_1bf2f"]
+script = ExtResource("2_t443b")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_8x7bc"]
+script = ExtResource("2_t443b")
+type = 4
+
+[sub_resource type="Resource" id="Resource_qtiuu"]
+script = ExtResource("3_snin1")
+resources = Array[ExtResource("2_t443b")]([SubResource("Resource_1bf2f"), SubResource("Resource_8x7bc")])
+
+[sub_resource type="Resource" id="Resource_30bux"]
+script = ExtResource("5_o1dlm")
+colors = Array[int]([4])
+scope = 1
+points_per_card = 1
+description = "Grants 1 VP per red card in your two neighbours' cities."
+
+[resource]
+script = ExtResource("6_88nxm")
+id = &"spies_guild"
+title = "Spies Guild"
+age = 3
+color = 6
+art = ExtResource("1_iyk8y")
+cost = SubResource("Resource_qtiuu")
+effects = Array[ExtResource("4_5pnaw")]([SubResource("Resource_30bux")])

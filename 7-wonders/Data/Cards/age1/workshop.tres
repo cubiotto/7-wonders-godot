@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/WORKSHOP.jpg" id="1_pppev"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_celhp"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_qgyb3"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_dvd53"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_aepa2"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_4myy7"]
+
+[sub_resource type="Resource" id="Resource_b0u62"]
+script = ExtResource("2_celhp")
+type = 4
+
+[sub_resource type="Resource" id="Resource_4rmq0"]
+script = ExtResource("3_qgyb3")
+resources = Array[ExtResource("2_celhp")]([SubResource("Resource_b0u62")])
+
+[sub_resource type="Resource" id="Resource_icp0r"]
+script = ExtResource("5_aepa2")
+symbol = 2
+description = "Grants 1 Gear."
+
+[resource]
+script = ExtResource("6_4myy7")
+id = &"workshop"
+title = "Workshop"
+color = 5
+art = ExtResource("1_pppev")
+cost = SubResource("Resource_4rmq0")
+chains_to = Array[StringName]([&"archery_range", &"laboratory"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_dvd53")]([SubResource("Resource_icp0r")])

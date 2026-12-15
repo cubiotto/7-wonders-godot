@@ -1,0 +1,151 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Background/7wonders_main_menu_background.webp" id="2_bg"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/settings.tscn" id="3_settings"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/rules_book.tscn" id="4_rules"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_background"]
+atlas = ExtResource("2_bg")
+region = Rect2(34, 311, 960, 542)
+filter_clip = true
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 64
+
+[node name="Columns" type="HBoxContainer" parent="Margins"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Menu" type="PanelContainer" parent="Margins/Columns"]
+theme_type_variation = &"ModalPanel"
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Items" type="VBoxContainer" parent="Margins/Columns/Menu"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Margins/Columns/Menu/Items"]
+theme_type_variation = &"TitleDisplay"
+unique_name_in_owner = true
+layout_mode = 2
+text = "7 WONDERS"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Margins/Columns/Menu/Items"]
+visible = false
+theme_type_variation = &"PrimaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="Margins/Columns/Menu/Items"]
+theme_type_variation = &"PrimaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "New Game"
+
+[node name="OnlineButton" type="Button" parent="Margins/Columns/Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Play Online"
+
+[node name="SettingsButton" type="Button" parent="Margins/Columns/Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Settings"
+
+[node name="RulesButton" type="Button" parent="Margins/Columns/Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Rules"
+
+[node name="QuitButton" type="Button" parent="Margins/Columns/Menu/Items"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Quit"
+
+[node name="Message" type="Label" parent="Margins/Columns/Menu/Items"]
+visible = false
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Confirm" type="VBoxContainer" parent="Margins/Columns/Menu/Items"]
+visible = false
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ConfirmText" type="Label" parent="Margins/Columns/Menu/Items/Confirm"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+text = "Start a new game? The game in progress will be replaced once the new one starts."
+autowrap_mode = 3
+
+[node name="ConfirmNewGame" type="Button" parent="Margins/Columns/Menu/Items/Confirm"]
+theme_type_variation = &"PrimaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "New game"
+
+[node name="KeepGame" type="Button" parent="Margins/Columns/Menu/Items/Confirm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Keep the game in progress"
+
+[node name="Spacer" type="Control" parent="Margins/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RulesBook" parent="." instance=ExtResource("4_rules")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Settings" parent="." instance=ExtResource("3_settings")]
+unique_name_in_owner = true
+layout_mode = 1

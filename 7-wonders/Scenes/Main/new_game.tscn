@@ -1,0 +1,100 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/fit_panel.gd" id="fit_panel"]
+
+[ext_resource type="Script" path="res://Scripts/UI/new_game_screen.gd" id="1_new"]
+
+[node name="NewGame" type="Panel"]
+theme_type_variation = &"TableBackdrop"
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_new")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+script = ExtResource("fit_panel")
+theme_type_variation = &"ModalPanel"
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Rows"]
+theme_type_variation = &"Heading"
+layout_mode = 2
+text = "New game"
+horizontal_alignment = 1
+
+[node name="PlayersRow" type="HBoxContainer" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayersLabel" type="Label" parent="Center/Panel/Rows/PlayersRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Players"
+
+[node name="Players" type="OptionButton" parent="Center/Panel/Rows/PlayersRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DifficultyLabel" type="Label" parent="Center/Panel/Rows/DifficultyRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Opponents"
+
+[node name="Difficulty" type="OptionButton" parent="Center/Panel/Rows/DifficultyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+
+[node name="LeadersRow" type="HBoxContainer" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeadersLabel" type="Label" parent="Center/Panel/Rows/LeadersRow"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+text = "Leaders"
+
+[node name="Leaders" type="CheckButton" parent="Center/Panel/Rows/LeadersRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Play the expansion"
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="Back" type="Button" parent="Center/Panel/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "Back"
+
+[node name="Start" type="Button" parent="Center/Panel/Rows/Buttons"]
+theme_type_variation = &"PrimaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "Start"

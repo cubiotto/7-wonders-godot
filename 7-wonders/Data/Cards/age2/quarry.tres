@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/QUARRY.jpg" id="1_kl8sh"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_v0au1"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_1dobb"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_w6es5"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_5o0vp"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_wup56"]
+
+[sub_resource type="Resource" id="Resource_d07sq"]
+script = ExtResource("3_1dobb")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_hdqf8"]
+script = ExtResource("2_v0au1")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_fee6n"]
+script = ExtResource("5_5o0vp")
+resources = Array[ExtResource("2_v0au1")]([SubResource("Resource_hdqf8")])
+description = "Produces 2 Stone."
+
+[resource]
+script = ExtResource("6_wup56")
+id = &"quarry"
+title = "Quarry"
+age = 2
+art = ExtResource("1_kl8sh")
+cost = SubResource("Resource_d07sq")
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_w6es5")]([SubResource("Resource_fee6n")])

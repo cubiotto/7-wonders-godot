@@ -1,0 +1,4 @@
+# Shell scripts must keep LF endings: bash fails on a CRLF script.
+*.sh text eol=lf
+# Windows batch files keep CRLF: cmd misreads some lines of an LF one.
+*.bat text eol=crlf

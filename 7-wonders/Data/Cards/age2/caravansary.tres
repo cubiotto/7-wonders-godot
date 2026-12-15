@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/CARAVANSARY.jpg" id="1_35cnb"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_pumot"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_i5xm6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_ghmw6"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_g54l3"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ugnr7"]
+
+[sub_resource type="Resource" id="Resource_t3a0k"]
+script = ExtResource("2_pumot")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_5bc7d"]
+script = ExtResource("3_i5xm6")
+resources = Array[ExtResource("2_pumot")]([SubResource("Resource_t3a0k")])
+
+[sub_resource type="Resource" id="Resource_aq5vb"]
+script = ExtResource("2_pumot")
+
+[sub_resource type="Resource" id="Resource_4wqvn"]
+script = ExtResource("2_pumot")
+type = 1
+
+[sub_resource type="Resource" id="Resource_f4v8r"]
+script = ExtResource("2_pumot")
+type = 2
+
+[sub_resource type="Resource" id="Resource_ca3oh"]
+script = ExtResource("2_pumot")
+type = 3
+
+[sub_resource type="Resource" id="Resource_sv4xb"]
+script = ExtResource("5_g54l3")
+mode = 1
+resources = Array[ExtResource("2_pumot")]([SubResource("Resource_aq5vb"), SubResource("Resource_4wqvn"), SubResource("Resource_f4v8r"), SubResource("Resource_ca3oh")])
+sellable = false
+description = "Produces 1 Clay, Ore, Stone or Wood each turn, your choice. Neighbours cannot buy it."
+
+[resource]
+script = ExtResource("6_ugnr7")
+id = &"caravansary"
+title = "Caravansery"
+age = 2
+color = 3
+art = ExtResource("1_35cnb")
+cost = SubResource("Resource_5bc7d")
+chain_from = Array[StringName]([&"marketplace"])
+chains_to = Array[StringName]([&"lighthouse"])
+copies_at_player_counts = Array[int]([3, 5, 6])
+effects = Array[ExtResource("4_ghmw6")]([SubResource("Resource_sv4xb")])

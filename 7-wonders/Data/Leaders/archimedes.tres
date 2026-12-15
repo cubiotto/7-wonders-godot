@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/ARCHIMEDES.jpg" id="1_8tf2l"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_rf2qy"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/resource_discount_effect.gd" id="3_qsfai"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_1mi1e"]
+
+[sub_resource type="Resource" id="Resource_usok1"]
+script = ExtResource("3_qsfai")
+color = 5
+description = "Green cards cost you 1 resource less, of your choice."
+
+[resource]
+script = ExtResource("4_1mi1e")
+id = &"archimedes"
+title = "Archimedes"
+art = ExtResource("1_8tf2l")
+cost = 4
+effects = Array[ExtResource("2_rf2qy")]([SubResource("Resource_usok1")])

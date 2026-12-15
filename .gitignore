@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------
+# 7 Wonders - repository ignore rules
+# Git root is the repo root, NOT the Godot project.
+# The Godot project (7-wonders/) has its own nested .gitignore too.
+# ---------------------------------------------------------------
+
+# --- Godot engine generated ---
+# Import cache, shader cache, editor state. Regenerated on open.
+# NEVER commit this: it is machine-specific and huge.
+.godot/
+7-wonders/.godot/
+/android/
+
+# Exported builds
+/Builds/
+/build/
+*.exe
+*.pck
+*.zip
+!Game Design Document/**
+
+# Export presets can contain local keystore paths and passwords.
+# Uncomment the line below only if you are sure it holds no secrets.
+export_presets.cfg
+
+# --- Project logs (local only, never versioned) ---
+# Ignore the contents, keep the folder + its README so a fresh clone has it.
+/Logs/*
+!/Logs/README.md
+*.log
+
+# --- Generated / scratch ---
+/Scratch/
+*.tmp
+*.bak
+*.orig
+
+# --- OS noise ---
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+
+# ---------------------------------------------------------------
+# DO NOT ignore these - they must be committed:
+#   *.uid          Godot 4.4+ stable resource IDs. Losing these
+#                  breaks every script/scene reference in the project.
+#   *.import       Import settings for art assets.
+#   project.godot  The project definition.
+# ---------------------------------------------------------------
+
+# Original PDF-extracted card art, kept as a manual backup before the
+# 2026-09-21 art swap. Not versioned. Safe to delete once you are happy.
+/_art_pdf_backup/
+
+# Tabletop Simulator mod of the 2nd edition (593 MB of retail art).
+# Local reference only: a cross-check for E1 and the source for E6's card
+# slicing. NEVER commit it - see docs/08 on the retail-art position.
+/Game Design Document/Tabletop Simulator Files/

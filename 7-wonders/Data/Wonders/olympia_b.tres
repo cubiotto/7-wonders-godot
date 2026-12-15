@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Olympia_night_side.webp" id="1_3vion"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_5qhba"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_7l7wh"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_y0pjm"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_1m3xl"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_ysh7q"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_wmk2u"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/age_turn_free_build_effect.gd" id="8_hkphh"]
+
+[sub_resource type="Resource" id="Resource_8y0ae"]
+script = ExtResource("4_y0pjm")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_jkrp2"]
+script = ExtResource("5_1m3xl")
+resources = Array[ExtResource("4_y0pjm")]([SubResource("Resource_8y0ae")])
+
+[sub_resource type="Resource" id="Resource_ismky"]
+script = ExtResource("7_wmk2u")
+points = 2
+description = "Grants 2 VP. The card you play on the first turn of each age builds for free."
+
+[sub_resource type="Resource" id="Resource_0cub7"]
+script = ExtResource("8_hkphh")
+description = "Grants 2 VP. The card you play on the first turn of each age builds for free."
+
+[sub_resource type="Resource" id="Resource_8whod"]
+script = ExtResource("3_7l7wh")
+cost = SubResource("Resource_jkrp2")
+effects = Array[ExtResource("6_ysh7q")]([SubResource("Resource_ismky"), SubResource("Resource_0cub7")])
+
+[sub_resource type="Resource" id="Resource_t4c53"]
+script = ExtResource("4_y0pjm")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_dgxoh"]
+script = ExtResource("5_1m3xl")
+resources = Array[ExtResource("4_y0pjm")]([SubResource("Resource_t4c53")])
+
+[sub_resource type="Resource" id="Resource_ssscs"]
+script = ExtResource("7_wmk2u")
+points = 3
+description = "Grants 3 VP. The card you play on the sixth turn of each age builds for free."
+
+[sub_resource type="Resource" id="Resource_1ortx"]
+script = ExtResource("8_hkphh")
+turn = 1
+description = "Grants 3 VP. The card you play on the sixth turn of each age builds for free."
+
+[sub_resource type="Resource" id="Resource_4amsq"]
+script = ExtResource("3_7l7wh")
+cost = SubResource("Resource_dgxoh")
+effects = Array[ExtResource("6_ysh7q")]([SubResource("Resource_ssscs"), SubResource("Resource_1ortx")])
+
+[sub_resource type="Resource" id="Resource_tdogm"]
+script = ExtResource("4_y0pjm")
+type = 4
+
+[sub_resource type="Resource" id="Resource_d45nc"]
+script = ExtResource("4_y0pjm")
+type = 5
+
+[sub_resource type="Resource" id="Resource_4bwue"]
+script = ExtResource("4_y0pjm")
+type = 6
+
+[sub_resource type="Resource" id="Resource_071a7"]
+script = ExtResource("5_1m3xl")
+resources = Array[ExtResource("4_y0pjm")]([SubResource("Resource_tdogm"), SubResource("Resource_d45nc"), SubResource("Resource_4bwue")])
+
+[sub_resource type="Resource" id="Resource_k0o24"]
+script = ExtResource("7_wmk2u")
+points = 5
+description = "Grants 5 VP."
+
+[sub_resource type="Resource" id="Resource_7gkcm"]
+script = ExtResource("3_7l7wh")
+cost = SubResource("Resource_071a7")
+effects = Array[ExtResource("6_ysh7q")]([SubResource("Resource_k0o24")])
+
+[resource]
+script = ExtResource("2_5qhba")
+id = &"olympia_b"
+asset_name = "Olympia"
+city_name = "The Statue of Zeus in Olympia"
+side = 1
+art = ExtResource("1_3vion")
+stages = Array[ExtResource("3_7l7wh")]([SubResource("Resource_8whod"), SubResource("Resource_4amsq"), SubResource("Resource_7gkcm")])

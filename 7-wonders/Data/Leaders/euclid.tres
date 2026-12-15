@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/EUCLID.jpg" id="1_ds5l8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_yddln"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="3_8q5i3"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_0yg3r"]
+
+[sub_resource type="Resource" id="Resource_0o4y2"]
+script = ExtResource("3_8q5i3")
+symbol = 1
+description = "A science symbol: the compass."
+
+[resource]
+script = ExtResource("4_0yg3r")
+id = &"euclid"
+title = "Euclid"
+art = ExtResource("1_ds5l8")
+cost = 5
+effects = Array[ExtResource("2_yddln")]([SubResource("Resource_0o4y2")])

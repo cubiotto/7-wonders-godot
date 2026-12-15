@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://calpvavji4f22"]
+
+[ext_resource type="Script" uid="uid://ba2fxlj7cf2ol" path="res://Scripts/UI/card_detail_view.gd" id="1_detail"]
+
+[node name="CardDetail" type="HBoxContainer" unique_id=1415612781]
+offset_right = 796.0
+offset_bottom = 558.0
+theme_override_constants/separation = 16
+script = ExtResource("1_detail")
+
+[node name="Art" type="TextureRect" parent="." unique_id=1696357508]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 558)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Words" type="VBoxContainer" parent="." unique_id=1728151628]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Words" unique_id=1187408105]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+
+[node name="Cost" type="Label" parent="Words" unique_id=1469715665]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Chain" type="Label" parent="Words" unique_id=65155024]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Leads" type="Label" parent="Words" unique_id=574099832]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Effects" type="VBoxContainer" parent="Words" unique_id=513221986]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Spacer" type="Control" parent="Words" unique_id=1161688621]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="Words" unique_id=815339925]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="Words" unique_id=696608859]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Caption"
+autowrap_mode = 3

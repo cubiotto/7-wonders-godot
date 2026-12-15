@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/MIDAS.jpg" id="1_sumgm"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_g4icc"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/coins_score_effect.gd" id="3_u1r6r"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_k8x58"]
+
+[sub_resource type="Resource" id="Resource_ob43l"]
+script = ExtResource("3_u1r6r")
+description = "At game end, 1 more victory point for every 3 coins you hold."
+
+[resource]
+script = ExtResource("4_k8x58")
+id = &"midas"
+title = "Midas"
+art = ExtResource("1_sumgm")
+cost = 3
+effects = Array[ExtResource("2_g4icc")]([SubResource("Resource_ob43l")])

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/TOWNHALL.jpg" id="1_egb84"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_2d7ah"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_7jp87"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_oxqi6"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_ykuww"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_0efmn"]
+
+[sub_resource type="Resource" id="Resource_dfcx4"]
+script = ExtResource("2_2d7ah")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_0g5hb"]
+script = ExtResource("2_2d7ah")
+type = 1
+
+[sub_resource type="Resource" id="Resource_ja2u1"]
+script = ExtResource("2_2d7ah")
+type = 4
+
+[sub_resource type="Resource" id="Resource_o17sr"]
+script = ExtResource("3_7jp87")
+resources = Array[ExtResource("2_2d7ah")]([SubResource("Resource_dfcx4"), SubResource("Resource_0g5hb"), SubResource("Resource_ja2u1")])
+
+[sub_resource type="Resource" id="Resource_04qo7"]
+script = ExtResource("5_ykuww")
+points = 6
+description = "Grants 6 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_0efmn")
+id = &"townhall"
+title = "Town Hall"
+age = 3
+color = 2
+art = ExtResource("1_egb84")
+cost = SubResource("Resource_o17sr")
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_oxqi6")]([SubResource("Resource_04qo7")])

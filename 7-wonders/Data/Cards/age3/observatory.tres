@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/OBSERVATORY.jpg" id="1_ty4p7"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_fwd1e"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_ubu5s"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_g8qdn"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_tttcw"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_y6ngf"]
+
+[sub_resource type="Resource" id="Resource_2cuon"]
+script = ExtResource("2_fwd1e")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_570td"]
+script = ExtResource("2_fwd1e")
+type = 4
+
+[sub_resource type="Resource" id="Resource_t0n1v"]
+script = ExtResource("2_fwd1e")
+type = 6
+
+[sub_resource type="Resource" id="Resource_l8jgs"]
+script = ExtResource("3_ubu5s")
+resources = Array[ExtResource("2_fwd1e")]([SubResource("Resource_2cuon"), SubResource("Resource_570td"), SubResource("Resource_t0n1v")])
+
+[sub_resource type="Resource" id="Resource_oufdi"]
+script = ExtResource("5_tttcw")
+symbol = 2
+description = "Grants 1 Gear."
+
+[resource]
+script = ExtResource("6_y6ngf")
+id = &"observatory"
+title = "Observatory"
+age = 3
+color = 5
+art = ExtResource("1_ty4p7")
+cost = SubResource("Resource_l8jgs")
+chain_from = Array[StringName]([&"laboratory"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_g8qdn")]([SubResource("Resource_oufdi")])

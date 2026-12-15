@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Rhodos_day_side.webp" id="1_b3o6d"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_vgkvy"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_ug0yx"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_usmwp"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_y00kv"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_cmnwt"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_urnbk"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="8_xf2rp"]
+
+[sub_resource type="Resource" id="Resource_gnj2f"]
+script = ExtResource("4_usmwp")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_gxrx5"]
+script = ExtResource("5_y00kv")
+resources = Array[ExtResource("4_usmwp")]([SubResource("Resource_gnj2f")])
+
+[sub_resource type="Resource" id="Resource_4yon7"]
+script = ExtResource("7_urnbk")
+points = 3
+description = "Grants 3 VP."
+
+[sub_resource type="Resource" id="Resource_n3v37"]
+script = ExtResource("3_ug0yx")
+cost = SubResource("Resource_gxrx5")
+effects = Array[ExtResource("6_cmnwt")]([SubResource("Resource_4yon7")])
+
+[sub_resource type="Resource" id="Resource_q7x7c"]
+script = ExtResource("4_usmwp")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_rmudi"]
+script = ExtResource("5_y00kv")
+resources = Array[ExtResource("4_usmwp")]([SubResource("Resource_q7x7c")])
+
+[sub_resource type="Resource" id="Resource_depet"]
+script = ExtResource("8_xf2rp")
+shields = 2
+description = "Grants 2 military shields."
+
+[sub_resource type="Resource" id="Resource_m8pld"]
+script = ExtResource("3_ug0yx")
+cost = SubResource("Resource_rmudi")
+effects = Array[ExtResource("6_cmnwt")]([SubResource("Resource_depet")])
+
+[sub_resource type="Resource" id="Resource_t5tmp"]
+script = ExtResource("4_usmwp")
+type = 1
+amount = 4
+
+[sub_resource type="Resource" id="Resource_mtytf"]
+script = ExtResource("5_y00kv")
+resources = Array[ExtResource("4_usmwp")]([SubResource("Resource_t5tmp")])
+
+[sub_resource type="Resource" id="Resource_cfmmn"]
+script = ExtResource("7_urnbk")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_2rvmi"]
+script = ExtResource("3_ug0yx")
+cost = SubResource("Resource_mtytf")
+effects = Array[ExtResource("6_cmnwt")]([SubResource("Resource_cfmmn")])
+
+[resource]
+script = ExtResource("2_vgkvy")
+id = &"rhodos_a"
+asset_name = "Rhodos"
+city_name = "The Colossus of Rhodes"
+art = ExtResource("1_b3o6d")
+starting_resource = 1
+stages = Array[ExtResource("3_ug0yx")]([SubResource("Resource_n3v37"), SubResource("Resource_m8pld"), SubResource("Resource_2rvmi")])

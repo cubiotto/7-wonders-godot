@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/SCRIPTORIUM.jpg" id="1_c8vcw"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_kxsgg"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_fcc2a"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_a8wis"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_s0iov"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_yro6n"]
+
+[sub_resource type="Resource" id="Resource_8uomg"]
+script = ExtResource("2_kxsgg")
+type = 5
+
+[sub_resource type="Resource" id="Resource_3l1iu"]
+script = ExtResource("3_fcc2a")
+resources = Array[ExtResource("2_kxsgg")]([SubResource("Resource_8uomg")])
+
+[sub_resource type="Resource" id="Resource_ruv7h"]
+script = ExtResource("5_s0iov")
+description = "Grants 1 Tablet."
+
+[resource]
+script = ExtResource("6_yro6n")
+id = &"scriptorium"
+title = "Scriptorium"
+color = 5
+art = ExtResource("1_c8vcw")
+cost = SubResource("Resource_3l1iu")
+chains_to = Array[StringName]([&"courthouse", &"library"])
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_a8wis")]([SubResource("Resource_ruv7h")])

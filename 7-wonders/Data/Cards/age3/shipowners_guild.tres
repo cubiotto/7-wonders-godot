@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/SHIPOWNERS_GUILD.jpg" id="1_fr8ci"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_q5w10"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_81bbq"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_5bvnv"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_3e6xe"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_pqi1j"]
+
+[sub_resource type="Resource" id="Resource_4dju5"]
+script = ExtResource("2_q5w10")
+type = 3
+amount = 3
+
+[sub_resource type="Resource" id="Resource_lkwhn"]
+script = ExtResource("2_q5w10")
+type = 4
+
+[sub_resource type="Resource" id="Resource_4ejwp"]
+script = ExtResource("2_q5w10")
+type = 5
+
+[sub_resource type="Resource" id="Resource_xf541"]
+script = ExtResource("3_81bbq")
+resources = Array[ExtResource("2_q5w10")]([SubResource("Resource_4dju5"), SubResource("Resource_lkwhn"), SubResource("Resource_4ejwp")])
+
+[sub_resource type="Resource" id="Resource_oiusm"]
+script = ExtResource("5_3e6xe")
+colors = Array[int]([0, 1, 6])
+points_per_card = 1
+description = "Grants 1 VP per brown, grey and purple card in your city, this one included."
+
+[resource]
+script = ExtResource("6_pqi1j")
+id = &"shipowners_guild"
+title = "Shipowners Guild"
+age = 3
+color = 6
+art = ExtResource("1_fr8ci")
+cost = SubResource("Resource_xf541")
+effects = Array[ExtResource("4_5bvnv")]([SubResource("Resource_oiusm")])

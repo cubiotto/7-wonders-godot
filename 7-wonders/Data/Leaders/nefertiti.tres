@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/NEFERTITI.jpg" id="1_xrn8r"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_hspe8"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="3_kf1hu"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_gigo1"]
+
+[sub_resource type="Resource" id="Resource_nvasn"]
+script = ExtResource("3_kf1hu")
+points = 4
+description = "4 victory points."
+
+[resource]
+script = ExtResource("4_gigo1")
+id = &"nefertiti"
+title = "Nefertiti"
+art = ExtResource("1_xrn8r")
+cost = 3
+effects = Array[ExtResource("2_hspe8")]([SubResource("Resource_nvasn")])

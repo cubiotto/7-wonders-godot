@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/FOREST_CAVE.jpg" id="1_ho7d5"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_27dqk"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_f75w7"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_ivyu8"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_gjj0s"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_badfu"]
+
+[sub_resource type="Resource" id="Resource_77c6h"]
+script = ExtResource("3_f75w7")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_dspc4"]
+script = ExtResource("2_27dqk")
+type = 3
+
+[sub_resource type="Resource" id="Resource_yf34r"]
+script = ExtResource("2_27dqk")
+type = 1
+
+[sub_resource type="Resource" id="Resource_jy7rk"]
+script = ExtResource("5_gjj0s")
+mode = 1
+resources = Array[ExtResource("2_27dqk")]([SubResource("Resource_dspc4"), SubResource("Resource_yf34r")])
+description = "Produces 1 Wood or 1 Ore each turn, not both."
+
+[resource]
+script = ExtResource("6_badfu")
+id = &"forest_cave"
+title = "Forest Cave"
+art = ExtResource("1_ho7d5")
+cost = SubResource("Resource_77c6h")
+copies_at_player_counts = Array[int]([5])
+effects = Array[ExtResource("4_ivyu8")]([SubResource("Resource_jy7rk")])

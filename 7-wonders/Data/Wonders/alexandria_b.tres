@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Alexandria_night_side.webp" id="1_pvhuw"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_dw1ku"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_3rohv"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_4uxkh"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_n7ndr"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_deujb"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="7_wk0ma"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="8_dgc54"]
+
+[sub_resource type="Resource" id="Resource_snfuu"]
+script = ExtResource("4_4uxkh")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_540dg"]
+script = ExtResource("5_n7ndr")
+resources = Array[ExtResource("4_4uxkh")]([SubResource("Resource_snfuu")])
+
+[sub_resource type="Resource" id="Resource_ppwx0"]
+script = ExtResource("4_4uxkh")
+
+[sub_resource type="Resource" id="Resource_1x3n8"]
+script = ExtResource("4_4uxkh")
+type = 1
+
+[sub_resource type="Resource" id="Resource_ki7ih"]
+script = ExtResource("4_4uxkh")
+type = 2
+
+[sub_resource type="Resource" id="Resource_7gaia"]
+script = ExtResource("4_4uxkh")
+type = 3
+
+[sub_resource type="Resource" id="Resource_g0vdi"]
+script = ExtResource("7_wk0ma")
+mode = 1
+resources = Array[ExtResource("4_4uxkh")]([SubResource("Resource_ppwx0"), SubResource("Resource_1x3n8"), SubResource("Resource_ki7ih"), SubResource("Resource_7gaia")])
+sellable = false
+description = "Produces 1 Clay, Ore, Stone or Wood each turn, your choice. Neighbours cannot buy it."
+
+[sub_resource type="Resource" id="Resource_q5806"]
+script = ExtResource("3_3rohv")
+cost = SubResource("Resource_540dg")
+effects = Array[ExtResource("6_deujb")]([SubResource("Resource_g0vdi")])
+
+[sub_resource type="Resource" id="Resource_p6arb"]
+script = ExtResource("4_4uxkh")
+type = 1
+amount = 3
+
+[sub_resource type="Resource" id="Resource_gk1wt"]
+script = ExtResource("5_n7ndr")
+resources = Array[ExtResource("4_4uxkh")]([SubResource("Resource_p6arb")])
+
+[sub_resource type="Resource" id="Resource_4cv1m"]
+script = ExtResource("4_4uxkh")
+type = 4
+
+[sub_resource type="Resource" id="Resource_b2sos"]
+script = ExtResource("4_4uxkh")
+type = 5
+
+[sub_resource type="Resource" id="Resource_vnges"]
+script = ExtResource("4_4uxkh")
+type = 6
+
+[sub_resource type="Resource" id="Resource_f6fuj"]
+script = ExtResource("7_wk0ma")
+mode = 1
+resources = Array[ExtResource("4_4uxkh")]([SubResource("Resource_4cv1m"), SubResource("Resource_b2sos"), SubResource("Resource_vnges")])
+sellable = false
+description = "Produces 1 Glass, Papyrus or Textile each turn, your choice. Neighbours cannot buy it."
+
+[sub_resource type="Resource" id="Resource_mrhe4"]
+script = ExtResource("3_3rohv")
+cost = SubResource("Resource_gk1wt")
+effects = Array[ExtResource("6_deujb")]([SubResource("Resource_f6fuj")])
+
+[sub_resource type="Resource" id="Resource_5ffr2"]
+script = ExtResource("4_4uxkh")
+type = 3
+amount = 4
+
+[sub_resource type="Resource" id="Resource_pcsxm"]
+script = ExtResource("5_n7ndr")
+resources = Array[ExtResource("4_4uxkh")]([SubResource("Resource_5ffr2")])
+
+[sub_resource type="Resource" id="Resource_dgfum"]
+script = ExtResource("8_dgc54")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_7d1ws"]
+script = ExtResource("3_3rohv")
+cost = SubResource("Resource_pcsxm")
+effects = Array[ExtResource("6_deujb")]([SubResource("Resource_dgfum")])
+
+[resource]
+script = ExtResource("2_dw1ku")
+id = &"alexandria_b"
+asset_name = "Alexandria"
+city_name = "The Lighthouse of Alexandria"
+side = 1
+art = ExtResource("1_pvhuw")
+starting_resource = 4
+stages = Array[ExtResource("3_3rohv")]([SubResource("Resource_q5806"), SubResource("Resource_mrhe4"), SubResource("Resource_7d1ws")])

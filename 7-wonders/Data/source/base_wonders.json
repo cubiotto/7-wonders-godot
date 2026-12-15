@@ -1,0 +1,183 @@
+[
+  {
+    "id": "alexandria_a",
+    "asset_name": "Alexandria",
+    "city_name": "The Lighthouse of Alexandria",
+    "side": "A",
+    "art": "res://Assets/Wonders/Alexandria_day_side.webp",
+    "resource": "glass",
+    "stages": [
+      {"price": ["stone","stone"], "effect": "Grants 3 VP."},
+      {"price": ["ore","ore"], "effect": "The player gains a resource of their choice from the 4 Raw material types (Stone, Clay, Wood, Ore) every turn."},
+      {"price": ["papyrus","textile"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "alexandria_b",
+    "asset_name": "Alexandria",
+    "city_name": "The Lighthouse of Alexandria",
+    "side": "B",
+    "art": "res://Assets/Wonders/Alexandria_night_side.webp",
+    "resource": "glass",
+    "stages": [
+      {"price": ["brick","brick"], "effect": "Grants 1 Raw Resource per turn."},
+      {"price": ["ore","ore","ore"], "effect": "Grants 1 Manufactured Good per turn."},
+      {"price": ["wood","wood","wood","wood"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "babylon_a",
+    "asset_name": "Babylon",
+    "city_name": "The Hanging Gardens of Babylon",
+    "side": "A",
+    "art": "res://Assets/Wonders/Babylon_day_side.webp",
+    "resource": "wood",
+    "stages": [
+      {"price": ["brick","brick"], "effect": "Grants 3 VP."},
+      {"price": ["ore","ore","textile"], "effect": "At the end of the game, the player gains an extra scientific symbol of their choice."},
+      {"price": ["wood","wood","wood","wood"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "babylon_b",
+    "asset_name": "Babylon",
+    "city_name": "The Hanging Gardens of Babylon",
+    "side": "B",
+    "art": "res://Assets/Wonders/Babylon_night_side.webp",
+    "resource": "wood",
+    "stages": [
+      {"price": ["stone","stone"], "effect": "Play must play the last card of each age."},
+      {"price": ["brick","brick","brick","glass"], "effect": "At the end of the game, the player gains an extra scientific symbol of their choice."}
+    ]
+  },
+  {
+    "id": "ephesos_a",
+    "asset_name": "Ephesos",
+    "city_name": "The Temple of Arthemis in Ephesus",
+    "side": "A",
+    "art": "res://Assets/Wonders/Ephesos_day_side.webp",
+    "resource": "papyrus",
+    "stages": [
+      {"price": ["brick","brick"], "effect": "Grants 3 VP."},
+      {"price": ["wood","wood"], "effect": "The player takes 9 coins from the bank once."},
+      {"price": ["ore","ore","glass"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "ephesos_b",
+    "asset_name": "Ephesos",
+    "city_name": "The Temple of Arthemis in Ephesus",
+    "side": "B",
+    "art": "res://Assets/Wonders/Ephesos_night_side.webp",
+    "resource": "papyrus",
+    "stages": [
+      {"price": ["stone","stone"], "effect": "Grants 2 VP and 4 coins once."},
+      {"price": ["wood","wood"], "effect": "Grants 3 VP and 4 coins once."},
+      {"price": ["ore","ore","textile"], "effect": "Grants 5 VP and 4 coins once."}
+    ]
+  },
+  {
+    "id": "gizah_a",
+    "asset_name": "Gizah",
+    "city_name": "The Pyramids of Giza",
+    "side": "A",
+    "art": "res://Assets/Wonders/Gizah_day_side.webp",
+    "resource": "stone",
+    "stages": [
+      {"price": ["wood","wood"], "effect": "Grants 3 VP."},
+      {"price": ["brick","brick","textile"], "effect": "Grants 5 VP."},
+      {"price": ["stone","stone","stone","stone"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "gizah_b",
+    "asset_name": "Gizah",
+    "city_name": "The Pyramids of Giza",
+    "side": "B",
+    "art": "res://Assets/Wonders/Gizah_night_side.webp",
+    "resource": "stone",
+    "stages": [
+      {"price": ["wood","wood"], "effect": "Grants 3 VP."},
+      {"price": ["stone","stone","stone"], "effect": "Grants 5 VP."},
+      {"price": ["brick","brick","brick"], "effect": "Grants 5 VP."},
+      {"price": ["papyrus","stone","stone","stone","stone"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "halikarnassos_a",
+    "asset_name": "Halikarnassos",
+    "city_name": "The Mausoleum of Halicarnassus",
+    "side": "A",
+    "art": "res://Assets/Wonders/Halikarnassos_day_side.webp",
+    "resource": "textile",
+    "stages": [
+      {"price": ["ore","ore"], "effect": "Grants 3 VP."},
+      {"price": ["glass","papyrus"], "effect": "Player may choose one discarded card and play it for free now."},
+      {"price": ["stone","stone","stone"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "halikarnassos_b",
+    "asset_name": "Halikarnassos",
+    "city_name": "The Mausoleum of Halicarnassus",
+    "side": "B",
+    "art": "res://Assets/Wonders/Halikarnassos_night_side.webp",
+    "resource": "textile",
+    "stages": [
+      {"price": ["brick","brick"], "effect": "Grants 2 VP and player may choose one discarded card and play it for free now."},
+      {"price": ["glass","papyrus"], "effect": "Grants 1 VP and player may choose one discarded card and play it for free now."},
+      {"price": ["wood","wood","wood"], "effect": "Player may choose one discarded card and play it for free now."}
+    ]
+  },
+  {
+    "id": "olympia_a",
+    "asset_name": "Olympia",
+    "city_name": "The Statue of Zeus in Olympia",
+    "side": "A",
+    "art": "res://Assets/Wonders/Olympia_day_side.webp",
+    "resource": "brick",
+    "stages": [
+      {"price": ["stone","stone"], "effect": "Grants 3 VP."},
+      {"price": ["wood","wood"], "effect": "The first card of each colour you build is free."},
+      {"price": ["brick","brick","brick"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "olympia_b",
+    "asset_name": "Olympia",
+    "city_name": "The Statue of Zeus in Olympia",
+    "side": "B",
+    "art": "res://Assets/Wonders/Olympia_night_side.webp",
+    "resource": "brick",
+    "stages": [
+      {"price": ["ore","ore"], "effect": "Grants 2 VP. The card you play on the first turn of each age builds for free."},
+      {"price": ["brick","brick","brick"], "effect": "Grants 3 VP. The card you play on the sixth turn of each age builds for free."},
+      {"price": ["glass","papyrus","textile"], "effect": "Grants 5 VP."}
+    ]
+  },
+  {
+    "id": "rhodos_a",
+    "asset_name": "Rhodos",
+    "city_name": "The Colossus of Rhodes",
+    "side": "A",
+    "art": "res://Assets/Wonders/Rhodos_day_side.webp",
+    "resource": "ore",
+    "stages": [
+      {"price": ["wood","wood"], "effect": "Grants 3 VP."},
+      {"price": ["brick","brick","brick"], "effect": "The player adds 2 Shields to their total in each conflict resolution."},
+      {"price": ["ore","ore","ore","ore"], "effect": "Grants 7 VP."}
+    ]
+  },
+  {
+    "id": "rhodos_b",
+    "asset_name": "Rhodos",
+    "city_name": "The Colossus of Rhodes",
+    "side": "B",
+    "art": "res://Assets/Wonders/Rhodos_night_side.webp",
+    "resource": "ore",
+    "stages": [
+      {"price": ["stone","stone","stone"], "effect": "Grants 1 Military shield, 3 VP and 3 coins (once)."},
+      {"price": ["ore","ore","ore","ore"], "effect": "Grants 1 Military shield, 4 VP and 4 coins (once)."}
+    ]
+  }
+]

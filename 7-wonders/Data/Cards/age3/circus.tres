@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/CIRCUS.jpg" id="1_xh4vc"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_c62ul"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_n4b3o"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_ak0w1"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_yljb2"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_jgptk"]
+
+[sub_resource type="Resource" id="Resource_lg3r1"]
+script = ExtResource("2_c62ul")
+type = 2
+amount = 3
+
+[sub_resource type="Resource" id="Resource_b0udd"]
+script = ExtResource("2_c62ul")
+type = 1
+
+[sub_resource type="Resource" id="Resource_h5thm"]
+script = ExtResource("3_n4b3o")
+resources = Array[ExtResource("2_c62ul")]([SubResource("Resource_lg3r1"), SubResource("Resource_b0udd")])
+
+[sub_resource type="Resource" id="Resource_yj43s"]
+script = ExtResource("5_yljb2")
+shields = 3
+description = "Grants 3 military shields."
+
+[resource]
+script = ExtResource("6_jgptk")
+id = &"circus"
+title = "Circus"
+age = 3
+color = 4
+art = ExtResource("1_xh4vc")
+cost = SubResource("Resource_h5thm")
+chain_from = Array[StringName]([&"training_ground"])
+copies_at_player_counts = Array[int]([4, 6])
+effects = Array[ExtResource("4_ak0w1")]([SubResource("Resource_yj43s")])

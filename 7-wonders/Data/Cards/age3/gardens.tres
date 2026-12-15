@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/GARDENS.jpg" id="1_q17ek"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_ksvr3"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_pwaq7"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_87t0m"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_moebu"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ff2m7"]
+
+[sub_resource type="Resource" id="Resource_offhw"]
+script = ExtResource("2_ksvr3")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_gbwad"]
+script = ExtResource("2_ksvr3")
+type = 3
+
+[sub_resource type="Resource" id="Resource_36m20"]
+script = ExtResource("3_pwaq7")
+resources = Array[ExtResource("2_ksvr3")]([SubResource("Resource_offhw"), SubResource("Resource_gbwad")])
+
+[sub_resource type="Resource" id="Resource_yso3k"]
+script = ExtResource("5_moebu")
+points = 5
+description = "Grants 5 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_ff2m7")
+id = &"gardens"
+title = "Gardens"
+age = 3
+color = 2
+art = ExtResource("1_q17ek")
+cost = SubResource("Resource_36m20")
+chain_from = Array[StringName]([&"theater"])
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_87t0m")]([SubResource("Resource_yso3k")])

@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/player_area_view.gd" id="1_area"]
+[ext_resource type="PackedScene" path="res://Scenes/Components/wonder_board.tscn" id="2_board"]
+[ext_resource type="Script" path="res://Scripts/UI/icon_count.gd" id="3_count"]
+[ext_resource type="Script" path="res://Scripts/UI/decision_mark.gd" id="9_decision"]
+[ext_resource type="Script" path="res://Scripts/UI/city_tiles.gd" id="4_tiles"]
+
+[node name="PlayerArea" type="PanelContainer"]
+offset_right = 640.0
+offset_bottom = 420.0
+script = ExtResource("1_area")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Rows"]
+theme_type_variation = &"Caption"
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Name" type="Label" parent="Rows/Header"]
+theme_type_variation = &"SeatName"
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+
+[node name="Decision" type="HBoxContainer" parent="Rows/Header"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("9_decision")
+
+[node name="Coins" type="HBoxContainer" parent="Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_count")
+icon_name = &"coin"
+
+[node name="Shields" type="HBoxContainer" parent="Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_count")
+icon_name = &"shield"
+
+[node name="Points" type="HBoxContainer" parent="Rows/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_count")
+icon_name = &"points"
+
+[node name="Leaders" type="HBoxContainer" parent="Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Resources" type="Container" parent="Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+script = ExtResource("4_tiles")
+max_height = 36.0
+colours = Array[int]([0, 1])
+
+[node name="Board" parent="Rows" instance=ExtResource("2_board")]
+unique_name_in_owner = true
+layout_mode = 2
+

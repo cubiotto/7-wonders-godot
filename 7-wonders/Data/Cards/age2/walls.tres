@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/WALLS.jpg" id="1_dirfk"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_nw48y"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_404j6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_sv6vj"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_7yuml"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_6vve2"]
+
+[sub_resource type="Resource" id="Resource_tb3fq"]
+script = ExtResource("2_nw48y")
+type = 2
+amount = 3
+
+[sub_resource type="Resource" id="Resource_7k22x"]
+script = ExtResource("3_404j6")
+resources = Array[ExtResource("2_nw48y")]([SubResource("Resource_tb3fq")])
+
+[sub_resource type="Resource" id="Resource_wfck4"]
+script = ExtResource("5_7yuml")
+shields = 2
+description = "Grants 2 military shields."
+
+[resource]
+script = ExtResource("6_6vve2")
+id = &"walls"
+title = "Walls"
+age = 2
+color = 4
+art = ExtResource("1_dirfk")
+cost = SubResource("Resource_7k22x")
+chains_to = Array[StringName]([&"fortifications"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_sv6vj")]([SubResource("Resource_wfck4")])

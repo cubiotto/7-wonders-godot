@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/STUDY.jpg" id="1_s7wc3"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_ygkjs"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_416ve"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_tas3y"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_xpxaf"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_p6o0e"]
+
+[sub_resource type="Resource" id="Resource_odjjj"]
+script = ExtResource("2_ygkjs")
+type = 3
+
+[sub_resource type="Resource" id="Resource_237o6"]
+script = ExtResource("2_ygkjs")
+type = 5
+
+[sub_resource type="Resource" id="Resource_5mldf"]
+script = ExtResource("2_ygkjs")
+type = 6
+
+[sub_resource type="Resource" id="Resource_b80ar"]
+script = ExtResource("3_416ve")
+resources = Array[ExtResource("2_ygkjs")]([SubResource("Resource_odjjj"), SubResource("Resource_237o6"), SubResource("Resource_5mldf")])
+
+[sub_resource type="Resource" id="Resource_r28ba"]
+script = ExtResource("5_xpxaf")
+symbol = 2
+description = "Grants 1 Gear."
+
+[resource]
+script = ExtResource("6_p6o0e")
+id = &"study"
+title = "Study"
+age = 3
+color = 5
+art = ExtResource("1_s7wc3")
+cost = SubResource("Resource_b80ar")
+chain_from = Array[StringName]([&"school"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_tas3y")]([SubResource("Resource_r28ba")])

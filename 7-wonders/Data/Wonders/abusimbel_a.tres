@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/AbuSimbel_day_side.webp" id="1_c0iwd"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_q0yoh"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="3_otc3t"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="4_nhsj8"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="5_g6r3s"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="6_7snsf"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_tudlt"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/bury_leader_effect.gd" id="8_q8kno"]
+
+[sub_resource type="Resource" id="Resource_v6smj"]
+script = ExtResource("5_g6r3s")
+type = 2
+
+[sub_resource type="Resource" id="Resource_36tos"]
+script = ExtResource("5_g6r3s")
+
+[sub_resource type="Resource" id="Resource_vc1nr"]
+script = ExtResource("6_7snsf")
+resources = Array[ExtResource("5_g6r3s")]([SubResource("Resource_v6smj"), SubResource("Resource_36tos")])
+
+[sub_resource type="Resource" id="Resource_jsrs1"]
+script = ExtResource("7_tudlt")
+points = 3
+description = "3 victory points."
+
+[sub_resource type="Resource" id="Resource_0o7ry"]
+script = ExtResource("4_nhsj8")
+cost = SubResource("Resource_vc1nr")
+effects = Array[ExtResource("2_q0yoh")]([SubResource("Resource_jsrs1")])
+
+[sub_resource type="Resource" id="Resource_wlqjw"]
+script = ExtResource("5_g6r3s")
+type = 3
+
+[sub_resource type="Resource" id="Resource_fbr8j"]
+script = ExtResource("5_g6r3s")
+type = 1
+
+[sub_resource type="Resource" id="Resource_w80gc"]
+script = ExtResource("6_7snsf")
+resources = Array[ExtResource("5_g6r3s")]([SubResource("Resource_wlqjw"), SubResource("Resource_fbr8j")])
+
+[sub_resource type="Resource" id="Resource_tqkl0"]
+script = ExtResource("7_tudlt")
+points = 5
+description = "5 victory points."
+
+[sub_resource type="Resource" id="Resource_pm13w"]
+script = ExtResource("4_nhsj8")
+cost = SubResource("Resource_w80gc")
+effects = Array[ExtResource("2_q0yoh")]([SubResource("Resource_tqkl0")])
+
+[sub_resource type="Resource" id="Resource_mkdmk"]
+script = ExtResource("5_g6r3s")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_7ad8w"]
+script = ExtResource("5_g6r3s")
+type = 4
+
+[sub_resource type="Resource" id="Resource_5kwin"]
+script = ExtResource("5_g6r3s")
+type = 6
+
+[sub_resource type="Resource" id="Resource_kmtu3"]
+script = ExtResource("6_7snsf")
+resources = Array[ExtResource("5_g6r3s")]([SubResource("Resource_mkdmk"), SubResource("Resource_7ad8w"), SubResource("Resource_5kwin")])
+
+[sub_resource type="Resource" id="Resource_srw5q"]
+script = ExtResource("8_q8kno")
+description = "Bury one of your leaders: at game end it scores twice its cost."
+
+[sub_resource type="Resource" id="Resource_jvmwa"]
+script = ExtResource("4_nhsj8")
+cost = SubResource("Resource_kmtu3")
+effects = Array[ExtResource("2_q0yoh")]([SubResource("Resource_srw5q")])
+
+[resource]
+script = ExtResource("3_otc3t")
+id = &"abusimbel_a"
+asset_name = "AbuSimbel"
+city_name = "The Great Temple of Abu Simbel"
+art = ExtResource("1_c0iwd")
+starting_resource = 5
+stages = Array[ExtResource("4_nhsj8")]([SubResource("Resource_0o7ry"), SubResource("Resource_pm13w"), SubResource("Resource_jvmwa")])

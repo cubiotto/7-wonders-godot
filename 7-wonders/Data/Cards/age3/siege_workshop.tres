@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/SIEGE_WORKSHOP.jpg" id="1_jq70o"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_st4kt"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_tjpp3"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_s7m4q"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_b7ufy"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_qkaye"]
+
+[sub_resource type="Resource" id="Resource_afyxw"]
+script = ExtResource("2_st4kt")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_1h56m"]
+script = ExtResource("2_st4kt")
+type = 3
+
+[sub_resource type="Resource" id="Resource_kcxqx"]
+script = ExtResource("3_tjpp3")
+resources = Array[ExtResource("2_st4kt")]([SubResource("Resource_afyxw"), SubResource("Resource_1h56m")])
+
+[sub_resource type="Resource" id="Resource_ty1yy"]
+script = ExtResource("5_b7ufy")
+shields = 3
+description = "Grants 3 military shields."
+
+[resource]
+script = ExtResource("6_qkaye")
+id = &"siege_workshop"
+title = "Siege Workshop"
+age = 3
+color = 4
+art = ExtResource("1_jq70o")
+cost = SubResource("Resource_kcxqx")
+chain_from = Array[StringName]([&"laboratory"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_s7m4q")]([SubResource("Resource_ty1yy")])

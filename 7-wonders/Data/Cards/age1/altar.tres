@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/ALTAR.jpg" id="1_8trw8"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_q16sv"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_j4sfj"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_qevce"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_yw3up"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ik4n8"]
+
+[sub_resource type="Resource" id="Resource_c8dua"]
+script = ExtResource("3_j4sfj")
+
+[sub_resource type="Resource" id="Resource_lq013"]
+script = ExtResource("5_yw3up")
+points = 3
+description = "Grants 3 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_ik4n8")
+id = &"altar"
+title = "Altar"
+color = 2
+art = ExtResource("1_8trw8")
+cost = SubResource("Resource_c8dua")
+chains_to = Array[StringName]([&"pantheon"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_qevce")]([SubResource("Resource_lq013")])

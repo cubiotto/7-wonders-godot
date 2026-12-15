@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/VINEYARD.jpg" id="1_5n3u6"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_6gbsk"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_s108f"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_07tbh"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_qb2yp"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_dwori"]
+
+[sub_resource type="Resource" id="Resource_dfxx1"]
+script = ExtResource("3_s108f")
+
+[sub_resource type="Resource" id="Resource_rh6mk"]
+script = ExtResource("5_qb2yp")
+colors = Array[int]([0])
+scope = 2
+coins_per_card = 1
+description = "When built, grants 1 coin per brown card in your city and your two neighbours'."
+
+[resource]
+script = ExtResource("6_dwori")
+id = &"vineyard"
+title = "Vineyard"
+age = 2
+color = 3
+art = ExtResource("1_5n3u6")
+cost = SubResource("Resource_dfxx1")
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_07tbh")]([SubResource("Resource_rh6mk")])

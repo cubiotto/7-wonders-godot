@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/NERO.jpg" id="1_icn20"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_ntu52"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/coin_trigger_effect.gd" id="3_tw2kn"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_v8pxu"]
+
+[sub_resource type="Resource" id="Resource_5n8st"]
+script = ExtResource("3_tw2kn")
+trigger = 2
+coins = 2
+description = "Take 2 coins each time you win a military victory token."
+
+[resource]
+script = ExtResource("4_v8pxu")
+id = &"nero"
+title = "Nero"
+art = ExtResource("1_icn20")
+cost = 1
+effects = Array[ExtResource("2_ntu52")]([SubResource("Resource_5n8st")])

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/GUARD_TOWER.jpg" id="1_xf6rp"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_cqhh6"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_s6qo7"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_phujl"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_tktlj"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_qy660"]
+
+[sub_resource type="Resource" id="Resource_edr67"]
+script = ExtResource("2_cqhh6")
+
+[sub_resource type="Resource" id="Resource_eluuj"]
+script = ExtResource("3_s6qo7")
+resources = Array[ExtResource("2_cqhh6")]([SubResource("Resource_edr67")])
+
+[sub_resource type="Resource" id="Resource_gr8bt"]
+script = ExtResource("5_tktlj")
+description = "Grants 1 military shield."
+
+[resource]
+script = ExtResource("6_qy660")
+id = &"guard_tower"
+title = "Guard Tower"
+color = 4
+art = ExtResource("1_xf6rp")
+cost = SubResource("Resource_eluuj")
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_phujl")]([SubResource("Resource_gr8bt")])

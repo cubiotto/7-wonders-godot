@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/ARCHERY_RANGE.jpg" id="1_2y1ld"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_6hluf"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_lo04d"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_cfahu"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_dsfyr"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ws040"]
+
+[sub_resource type="Resource" id="Resource_a5jgh"]
+script = ExtResource("2_6hluf")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_em3c0"]
+script = ExtResource("2_6hluf")
+type = 1
+
+[sub_resource type="Resource" id="Resource_laj0b"]
+script = ExtResource("3_lo04d")
+resources = Array[ExtResource("2_6hluf")]([SubResource("Resource_a5jgh"), SubResource("Resource_em3c0")])
+
+[sub_resource type="Resource" id="Resource_uxja3"]
+script = ExtResource("5_dsfyr")
+shields = 2
+description = "Grants 2 military shields."
+
+[resource]
+script = ExtResource("6_ws040")
+id = &"archery_range"
+title = "Archery Range"
+age = 2
+color = 4
+art = ExtResource("1_2y1ld")
+cost = SubResource("Resource_laj0b")
+chain_from = Array[StringName]([&"workshop"])
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_cfahu")]([SubResource("Resource_uxja3")])

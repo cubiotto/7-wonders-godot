@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/TAVERN.jpg" id="1_kj0xw"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_s16jg"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_kum0a"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_fcr0t"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/coin_effect.gd" id="5_kjru8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_glgut"]
+
+[sub_resource type="Resource" id="Resource_xtjo6"]
+script = ExtResource("3_kum0a")
+
+[sub_resource type="Resource" id="Resource_sxf41"]
+script = ExtResource("5_kjru8")
+coins = 5
+description = "Grants 5 coins."
+
+[resource]
+script = ExtResource("6_glgut")
+id = &"tavern"
+title = "Tavern"
+color = 3
+art = ExtResource("1_kj0xw")
+cost = SubResource("Resource_xtjo6")
+copies_at_player_counts = Array[int]([4, 5, 7])
+effects = Array[ExtResource("4_fcr0t")]([SubResource("Resource_sxf41")])

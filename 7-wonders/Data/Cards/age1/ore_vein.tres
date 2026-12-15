@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/ORE_VEIN.jpg" id="1_t4prg"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_c4mat"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_ygcaw"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_f8b8k"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_8gk86"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_468kr"]
+
+[sub_resource type="Resource" id="Resource_vm6vd"]
+script = ExtResource("3_ygcaw")
+
+[sub_resource type="Resource" id="Resource_volb6"]
+script = ExtResource("2_c4mat")
+type = 1
+
+[sub_resource type="Resource" id="Resource_xj18o"]
+script = ExtResource("5_8gk86")
+resources = Array[ExtResource("2_c4mat")]([SubResource("Resource_volb6")])
+description = "Produces 1 Ore."
+
+[resource]
+script = ExtResource("6_468kr")
+id = &"ore_vein"
+title = "Ore Vein"
+art = ExtResource("1_t4prg")
+cost = SubResource("Resource_vm6vd")
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_f8b8k")]([SubResource("Resource_xj18o")])

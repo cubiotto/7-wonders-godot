@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/token_row_view.gd" id="1_tokens"]
+[ext_resource type="Script" path="res://Scripts/UI/icon_count.gd" id="2_count"]
+
+[node name="TokenRow" type="HBoxContainer"]
+offset_right = 200.0
+offset_bottom = 32.0
+theme_override_constants/separation = 8
+script = ExtResource("1_tokens")
+
+[node name="Marks" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Total" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_count")
+icon_name = &"laurel"

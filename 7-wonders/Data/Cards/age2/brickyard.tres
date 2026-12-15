@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/BRICKYARD.jpg" id="1_8kq0p"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_y4er0"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_cq5ln"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_07pqv"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_s31wm"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_dn5ws"]
+
+[sub_resource type="Resource" id="Resource_p31xr"]
+script = ExtResource("3_cq5ln")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_btwab"]
+script = ExtResource("2_y4er0")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_70r75"]
+script = ExtResource("5_s31wm")
+resources = Array[ExtResource("2_y4er0")]([SubResource("Resource_btwab")])
+description = "Produces 2 Clay."
+
+[resource]
+script = ExtResource("6_dn5ws")
+id = &"brickyard"
+title = "Brickyard"
+age = 2
+art = ExtResource("1_8kq0p")
+cost = SubResource("Resource_p31xr")
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_07pqv")]([SubResource("Resource_70r75")])

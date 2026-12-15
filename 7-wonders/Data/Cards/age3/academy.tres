@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/ACADEMY.jpg" id="1_ydp8m"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_vrchs"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_wgbov"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_wl45d"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_nm0xw"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_l8r17"]
+
+[sub_resource type="Resource" id="Resource_o5o3a"]
+script = ExtResource("2_vrchs")
+type = 2
+amount = 3
+
+[sub_resource type="Resource" id="Resource_ogt2p"]
+script = ExtResource("2_vrchs")
+type = 4
+
+[sub_resource type="Resource" id="Resource_stc32"]
+script = ExtResource("3_wgbov")
+resources = Array[ExtResource("2_vrchs")]([SubResource("Resource_o5o3a"), SubResource("Resource_ogt2p")])
+
+[sub_resource type="Resource" id="Resource_brqt3"]
+script = ExtResource("5_nm0xw")
+symbol = 1
+description = "Grants 1 Compass."
+
+[resource]
+script = ExtResource("6_l8r17")
+id = &"academy"
+title = "Academy"
+age = 3
+color = 5
+art = ExtResource("1_ydp8m")
+cost = SubResource("Resource_stc32")
+chain_from = Array[StringName]([&"school"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_wl45d")]([SubResource("Resource_brqt3")])

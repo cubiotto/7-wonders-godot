@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/LIGHTHOUSE.jpg" id="1_5ww0r"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_4v5ci"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_2fg3b"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_tvt4p"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_qgyaj"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_rkqgk"]
+
+[sub_resource type="Resource" id="Resource_fo14y"]
+script = ExtResource("2_4v5ci")
+type = 2
+
+[sub_resource type="Resource" id="Resource_xlm6i"]
+script = ExtResource("2_4v5ci")
+type = 4
+
+[sub_resource type="Resource" id="Resource_cj822"]
+script = ExtResource("3_2fg3b")
+resources = Array[ExtResource("2_4v5ci")]([SubResource("Resource_fo14y"), SubResource("Resource_xlm6i")])
+
+[sub_resource type="Resource" id="Resource_ifo7p"]
+script = ExtResource("5_qgyaj")
+colors = Array[int]([3])
+coins_per_card = 1
+points_per_card = 1
+description = "When built, grants 1 coin per yellow card in your city, this one included. At the end of the game, 1 VP per yellow card."
+
+[resource]
+script = ExtResource("6_rkqgk")
+id = &"lighthouse"
+title = "Lighthouse"
+age = 3
+color = 3
+art = ExtResource("1_5ww0r")
+cost = SubResource("Resource_cj822")
+chain_from = Array[StringName]([&"caravansary"])
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_tvt4p")]([SubResource("Resource_ifo7p")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/RAMSES.jpg" id="1_4rtft"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_jtcea"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/free_colour_effect.gd" id="3_nyrbj"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_dfuqn"]
+
+[sub_resource type="Resource" id="Resource_ymjn6"]
+script = ExtResource("3_nyrbj")
+description = "You build every purple card free."
+
+[resource]
+script = ExtResource("4_dfuqn")
+id = &"ramses"
+title = "Ramses"
+art = ExtResource("1_4rtft")
+cost = 5
+effects = Array[ExtResource("2_jtcea")]([SubResource("Resource_ymjn6")])

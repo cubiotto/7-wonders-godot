@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Alexandria_day_side.webp" id="1_j4u2b"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_x56mt"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_s57x8"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_cv2k2"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_renoy"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_affki"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_iqqu5"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="8_6qx7s"]
+
+[sub_resource type="Resource" id="Resource_ak3nk"]
+script = ExtResource("4_cv2k2")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_xlj30"]
+script = ExtResource("5_renoy")
+resources = Array[ExtResource("4_cv2k2")]([SubResource("Resource_ak3nk")])
+
+[sub_resource type="Resource" id="Resource_vnlu4"]
+script = ExtResource("7_iqqu5")
+points = 3
+description = "Grants 3 VP."
+
+[sub_resource type="Resource" id="Resource_n6763"]
+script = ExtResource("3_s57x8")
+cost = SubResource("Resource_xlj30")
+effects = Array[ExtResource("6_affki")]([SubResource("Resource_vnlu4")])
+
+[sub_resource type="Resource" id="Resource_0kttk"]
+script = ExtResource("4_cv2k2")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_44765"]
+script = ExtResource("5_renoy")
+resources = Array[ExtResource("4_cv2k2")]([SubResource("Resource_0kttk")])
+
+[sub_resource type="Resource" id="Resource_u3ees"]
+script = ExtResource("4_cv2k2")
+
+[sub_resource type="Resource" id="Resource_tuw1l"]
+script = ExtResource("4_cv2k2")
+type = 1
+
+[sub_resource type="Resource" id="Resource_4h8pr"]
+script = ExtResource("4_cv2k2")
+type = 2
+
+[sub_resource type="Resource" id="Resource_4rc3e"]
+script = ExtResource("4_cv2k2")
+type = 3
+
+[sub_resource type="Resource" id="Resource_uaxai"]
+script = ExtResource("8_6qx7s")
+mode = 1
+resources = Array[ExtResource("4_cv2k2")]([SubResource("Resource_u3ees"), SubResource("Resource_tuw1l"), SubResource("Resource_4h8pr"), SubResource("Resource_4rc3e")])
+sellable = false
+description = "Produces 1 Clay, Ore, Stone or Wood each turn, your choice. Neighbours cannot buy it."
+
+[sub_resource type="Resource" id="Resource_re4ks"]
+script = ExtResource("3_s57x8")
+cost = SubResource("Resource_44765")
+effects = Array[ExtResource("6_affki")]([SubResource("Resource_uaxai")])
+
+[sub_resource type="Resource" id="Resource_p0np8"]
+script = ExtResource("4_cv2k2")
+type = 5
+
+[sub_resource type="Resource" id="Resource_qanlh"]
+script = ExtResource("4_cv2k2")
+type = 6
+
+[sub_resource type="Resource" id="Resource_rxdcb"]
+script = ExtResource("5_renoy")
+resources = Array[ExtResource("4_cv2k2")]([SubResource("Resource_p0np8"), SubResource("Resource_qanlh")])
+
+[sub_resource type="Resource" id="Resource_vimip"]
+script = ExtResource("7_iqqu5")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_8nn7r"]
+script = ExtResource("3_s57x8")
+cost = SubResource("Resource_rxdcb")
+effects = Array[ExtResource("6_affki")]([SubResource("Resource_vimip")])
+
+[resource]
+script = ExtResource("2_x56mt")
+id = &"alexandria_a"
+asset_name = "Alexandria"
+city_name = "The Lighthouse of Alexandria"
+art = ExtResource("1_j4u2b")
+starting_resource = 4
+stages = Array[ExtResource("3_s57x8")]([SubResource("Resource_n6763"), SubResource("Resource_re4ks"), SubResource("Resource_8nn7r")])

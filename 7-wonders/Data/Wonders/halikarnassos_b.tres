@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Halikarnassos_night_side.webp" id="1_bprm1"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_nhq57"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_acu24"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_6kuuu"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_fyc2w"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_mkx1a"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_autvs"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/free_build_effect.gd" id="8_l0fc7"]
+
+[sub_resource type="Resource" id="Resource_rsntj"]
+script = ExtResource("4_6kuuu")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_hnnod"]
+script = ExtResource("5_fyc2w")
+resources = Array[ExtResource("4_6kuuu")]([SubResource("Resource_rsntj")])
+
+[sub_resource type="Resource" id="Resource_oce8b"]
+script = ExtResource("7_autvs")
+points = 2
+description = "Grants 2 VP. At the end of this turn, build one card of your choice from the discard pile for free."
+
+[sub_resource type="Resource" id="Resource_o5o8x"]
+script = ExtResource("8_l0fc7")
+source = 1
+description = "Grants 2 VP. At the end of this turn, build one card of your choice from the discard pile for free."
+
+[sub_resource type="Resource" id="Resource_x8yxj"]
+script = ExtResource("3_acu24")
+cost = SubResource("Resource_hnnod")
+effects = Array[ExtResource("6_mkx1a")]([SubResource("Resource_oce8b"), SubResource("Resource_o5o8x")])
+
+[sub_resource type="Resource" id="Resource_6jpab"]
+script = ExtResource("4_6kuuu")
+type = 4
+
+[sub_resource type="Resource" id="Resource_ctwh0"]
+script = ExtResource("4_6kuuu")
+type = 5
+
+[sub_resource type="Resource" id="Resource_gb58s"]
+script = ExtResource("5_fyc2w")
+resources = Array[ExtResource("4_6kuuu")]([SubResource("Resource_6jpab"), SubResource("Resource_ctwh0")])
+
+[sub_resource type="Resource" id="Resource_o78jv"]
+script = ExtResource("7_autvs")
+description = "Grants 1 VP. At the end of this turn, build one card of your choice from the discard pile for free."
+
+[sub_resource type="Resource" id="Resource_wgtg0"]
+script = ExtResource("8_l0fc7")
+source = 1
+description = "Grants 1 VP. At the end of this turn, build one card of your choice from the discard pile for free."
+
+[sub_resource type="Resource" id="Resource_ripog"]
+script = ExtResource("3_acu24")
+cost = SubResource("Resource_gb58s")
+effects = Array[ExtResource("6_mkx1a")]([SubResource("Resource_o78jv"), SubResource("Resource_wgtg0")])
+
+[sub_resource type="Resource" id="Resource_1f2qw"]
+script = ExtResource("4_6kuuu")
+type = 3
+amount = 3
+
+[sub_resource type="Resource" id="Resource_ta8q2"]
+script = ExtResource("5_fyc2w")
+resources = Array[ExtResource("4_6kuuu")]([SubResource("Resource_1f2qw")])
+
+[sub_resource type="Resource" id="Resource_cexy6"]
+script = ExtResource("8_l0fc7")
+source = 1
+description = "At the end of this turn, build one card of your choice from the discard pile for free."
+
+[sub_resource type="Resource" id="Resource_1kgar"]
+script = ExtResource("3_acu24")
+cost = SubResource("Resource_ta8q2")
+effects = Array[ExtResource("6_mkx1a")]([SubResource("Resource_cexy6")])
+
+[resource]
+script = ExtResource("2_nhq57")
+id = &"halikarnassos_b"
+asset_name = "Halikarnassos"
+city_name = "The Mausoleum of Halicarnassus"
+side = 1
+art = ExtResource("1_bprm1")
+starting_resource = 6
+stages = Array[ExtResource("3_acu24")]([SubResource("Resource_x8yxj"), SubResource("Resource_ripog"), SubResource("Resource_1kgar")])

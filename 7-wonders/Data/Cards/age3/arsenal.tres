@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/ARSENAL.jpg" id="1_gqejm"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_oawc0"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_ed0ws"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_yuddb"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_ls1eg"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_wv2nh"]
+
+[sub_resource type="Resource" id="Resource_fl0uc"]
+script = ExtResource("2_oawc0")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_tc8wu"]
+script = ExtResource("2_oawc0")
+type = 1
+
+[sub_resource type="Resource" id="Resource_6bou1"]
+script = ExtResource("2_oawc0")
+type = 6
+
+[sub_resource type="Resource" id="Resource_sxc6c"]
+script = ExtResource("3_ed0ws")
+resources = Array[ExtResource("2_oawc0")]([SubResource("Resource_fl0uc"), SubResource("Resource_tc8wu"), SubResource("Resource_6bou1")])
+
+[sub_resource type="Resource" id="Resource_i1kch"]
+script = ExtResource("5_ls1eg")
+shields = 3
+description = "Grants 3 military shields."
+
+[resource]
+script = ExtResource("6_wv2nh")
+id = &"arsenal"
+title = "Arsenal"
+age = 3
+color = 4
+art = ExtResource("1_gqejm")
+cost = SubResource("Resource_sxc6c")
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_yuddb")]([SubResource("Resource_i1kch")])

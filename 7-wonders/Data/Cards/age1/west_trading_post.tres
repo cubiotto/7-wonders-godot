@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/WEST_TRADING_POST.jpg" id="1_ksfv5"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_wtwap"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_20ofk"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_rs1sv"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/trade_discount_effect.gd" id="5_706do"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_lq4s6"]
+
+[sub_resource type="Resource" id="Resource_h7vpq"]
+script = ExtResource("3_20ofk")
+
+[sub_resource type="Resource" id="Resource_ebarn"]
+script = ExtResource("5_706do")
+affects_right = false
+description = "Buy raw materials from your left neighbour for 1 coin instead of 2."
+
+[resource]
+script = ExtResource("6_lq4s6")
+id = &"west_trading_post"
+title = "West Trading Post"
+color = 3
+art = ExtResource("1_ksfv5")
+cost = SubResource("Resource_h7vpq")
+chains_to = Array[StringName]([&"forum"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_rs1sv")]([SubResource("Resource_ebarn")])

@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Roma_night_side.webp" id="1_6jj4n"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_vh7ra"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/leader_cost_effect.gd" id="3_rc4l1"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/keep_leaders_effect.gd" id="4_88ndf"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="5_t5fmi"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="6_3ppi8"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="7_d20sk"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="8_t7e32"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/coin_effect.gd" id="9_lrhcn"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/draw_leaders_effect.gd" id="10_8t22b"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/extra_recruit_effect.gd" id="11_86yus"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="12_2re07"]
+
+[sub_resource type="Resource" id="Resource_jlk5m"]
+script = ExtResource("3_rc4l1")
+own_discount = 2
+neighbour_discount = 1
+description = "The board produces nothing. Your leaders cost you 2 coins less, and your neighbours' cost them 1 coin less. In Age III you keep the leader you do not play."
+
+[sub_resource type="Resource" id="Resource_4pkxh"]
+script = ExtResource("4_88ndf")
+description = "The board produces nothing. Your leaders cost you 2 coins less, and your neighbours' cost them 1 coin less. In Age III you keep the leader you do not play."
+
+[sub_resource type="Resource" id="Resource_2djoa"]
+script = ExtResource("7_d20sk")
+type = 3
+
+[sub_resource type="Resource" id="Resource_hah61"]
+script = ExtResource("7_d20sk")
+
+[sub_resource type="Resource" id="Resource_13sv8"]
+script = ExtResource("8_t7e32")
+resources = Array[ExtResource("7_d20sk")]([SubResource("Resource_2djoa"), SubResource("Resource_hah61")])
+
+[sub_resource type="Resource" id="Resource_8vlo6"]
+script = ExtResource("9_lrhcn")
+coins = 5
+description = "Take 5 coins, and draw 4 leaders from the box into your hand."
+
+[sub_resource type="Resource" id="Resource_drvr4"]
+script = ExtResource("10_8t22b")
+description = "Take 5 coins, and draw 4 leaders from the box into your hand."
+
+[sub_resource type="Resource" id="Resource_ni0x0"]
+script = ExtResource("6_3ppi8")
+cost = SubResource("Resource_13sv8")
+effects = Array[ExtResource("2_vh7ra")]([SubResource("Resource_8vlo6"), SubResource("Resource_drvr4")])
+
+[sub_resource type="Resource" id="Resource_lrslc"]
+script = ExtResource("7_d20sk")
+type = 2
+
+[sub_resource type="Resource" id="Resource_jx1wo"]
+script = ExtResource("7_d20sk")
+
+[sub_resource type="Resource" id="Resource_23i6m"]
+script = ExtResource("7_d20sk")
+type = 4
+
+[sub_resource type="Resource" id="Resource_glbjc"]
+script = ExtResource("8_t7e32")
+resources = Array[ExtResource("7_d20sk")]([SubResource("Resource_lrslc"), SubResource("Resource_jx1wo"), SubResource("Resource_23i6m")])
+
+[sub_resource type="Resource" id="Resource_5pj8t"]
+script = ExtResource("11_86yus")
+description = "Recruit one more leader, paying its cost, and 3 victory points."
+
+[sub_resource type="Resource" id="Resource_gp6o0"]
+script = ExtResource("12_2re07")
+points = 3
+description = "Recruit one more leader, paying its cost, and 3 victory points."
+
+[sub_resource type="Resource" id="Resource_kpcei"]
+script = ExtResource("6_3ppi8")
+cost = SubResource("Resource_glbjc")
+effects = Array[ExtResource("2_vh7ra")]([SubResource("Resource_5pj8t"), SubResource("Resource_gp6o0")])
+
+[sub_resource type="Resource" id="Resource_gjj1p"]
+script = ExtResource("7_d20sk")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_7rqbc"]
+script = ExtResource("7_d20sk")
+type = 5
+
+[sub_resource type="Resource" id="Resource_y5bg5"]
+script = ExtResource("8_t7e32")
+resources = Array[ExtResource("7_d20sk")]([SubResource("Resource_gjj1p"), SubResource("Resource_7rqbc")])
+
+[sub_resource type="Resource" id="Resource_c52cl"]
+script = ExtResource("11_86yus")
+description = "Recruit one more leader, paying its cost, and 3 victory points."
+
+[sub_resource type="Resource" id="Resource_ufe04"]
+script = ExtResource("12_2re07")
+points = 3
+description = "Recruit one more leader, paying its cost, and 3 victory points."
+
+[sub_resource type="Resource" id="Resource_cf0m3"]
+script = ExtResource("6_3ppi8")
+cost = SubResource("Resource_y5bg5")
+effects = Array[ExtResource("2_vh7ra")]([SubResource("Resource_c52cl"), SubResource("Resource_ufe04")])
+
+[resource]
+script = ExtResource("5_t5fmi")
+id = &"roma_b"
+asset_name = "Roma"
+city_name = "The Colosseum of Roma"
+side = 1
+art = ExtResource("1_6jj4n")
+produces_resource = false
+board_effects = Array[ExtResource("2_vh7ra")]([SubResource("Resource_jlk5m"), SubResource("Resource_4pkxh")])
+stages = Array[ExtResource("6_3ppi8")]([SubResource("Resource_ni0x0"), SubResource("Resource_kpcei"), SubResource("Resource_cf0m3")])

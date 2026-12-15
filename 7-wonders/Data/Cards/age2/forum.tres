@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/FORUM.jpg" id="1_x2gct"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_g5oop"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_3f1t5"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_1ur8r"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_sg4e2"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ayrmf"]
+
+[sub_resource type="Resource" id="Resource_qpvyv"]
+script = ExtResource("2_g5oop")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_5bskh"]
+script = ExtResource("3_3f1t5")
+resources = Array[ExtResource("2_g5oop")]([SubResource("Resource_qpvyv")])
+
+[sub_resource type="Resource" id="Resource_f1msr"]
+script = ExtResource("2_g5oop")
+type = 4
+
+[sub_resource type="Resource" id="Resource_dw7fa"]
+script = ExtResource("2_g5oop")
+type = 5
+
+[sub_resource type="Resource" id="Resource_tcqda"]
+script = ExtResource("2_g5oop")
+type = 6
+
+[sub_resource type="Resource" id="Resource_5bq7p"]
+script = ExtResource("5_sg4e2")
+mode = 1
+resources = Array[ExtResource("2_g5oop")]([SubResource("Resource_f1msr"), SubResource("Resource_dw7fa"), SubResource("Resource_tcqda")])
+sellable = false
+description = "Produces 1 Glass, Papyrus or Textile each turn, your choice. Neighbours cannot buy it."
+
+[resource]
+script = ExtResource("6_ayrmf")
+id = &"forum"
+title = "Forum"
+age = 2
+color = 3
+art = ExtResource("1_x2gct")
+cost = SubResource("Resource_5bskh")
+chain_from = Array[StringName]([&"east_trading_post", &"west_trading_post"])
+chains_to = Array[StringName]([&"haven"])
+copies_at_player_counts = Array[int]([3, 6, 7])
+effects = Array[ExtResource("4_1ur8r")]([SubResource("Resource_5bq7p")])

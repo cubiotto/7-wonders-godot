@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/DECORATORS_GUILD.jpg" id="1_34bhs"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_82ool"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_qa4hv"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_m01w0"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/complete_wonder_score_effect.gd" id="5_dindq"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ny761"]
+
+[sub_resource type="Resource" id="Resource_5sq54"]
+script = ExtResource("2_82ool")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_muv32"]
+script = ExtResource("2_82ool")
+type = 2
+
+[sub_resource type="Resource" id="Resource_2mtar"]
+script = ExtResource("2_82ool")
+type = 6
+
+[sub_resource type="Resource" id="Resource_j58ja"]
+script = ExtResource("3_qa4hv")
+resources = Array[ExtResource("2_82ool")]([SubResource("Resource_5sq54"), SubResource("Resource_muv32"), SubResource("Resource_2mtar")])
+
+[sub_resource type="Resource" id="Resource_fj2xd"]
+script = ExtResource("5_dindq")
+description = "Grants 7 VP if every stage of your wonder is built."
+
+[resource]
+script = ExtResource("6_ny761")
+id = &"decorators_guild"
+title = "Decorators Guild"
+age = 3
+color = 6
+art = ExtResource("1_34bhs")
+cost = SubResource("Resource_j58ja")
+effects = Array[ExtResource("4_m01w0")]([SubResource("Resource_fj2xd")])

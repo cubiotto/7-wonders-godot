@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/CRAFTSMENS_GUILD.jpg" id="1_426th"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_dvdn0"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_w1jdu"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_ohvwi"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_xhdgq"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_dm2qa"]
+
+[sub_resource type="Resource" id="Resource_hahun"]
+script = ExtResource("2_dvdn0")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_y78uu"]
+script = ExtResource("2_dvdn0")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_yo7e7"]
+script = ExtResource("3_w1jdu")
+resources = Array[ExtResource("2_dvdn0")]([SubResource("Resource_hahun"), SubResource("Resource_y78uu")])
+
+[sub_resource type="Resource" id="Resource_gnw70"]
+script = ExtResource("5_xhdgq")
+colors = Array[int]([1])
+scope = 1
+points_per_card = 2
+description = "Grants 2 VP per grey card in your two neighbours' cities."
+
+[resource]
+script = ExtResource("6_dm2qa")
+id = &"craftsmens_guild"
+title = "Craftsmens Guild"
+age = 3
+color = 6
+art = ExtResource("1_426th")
+cost = SubResource("Resource_yo7e7")
+effects = Array[ExtResource("4_ohvwi")]([SubResource("Resource_gnw70")])

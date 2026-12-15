@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Ephesos_night_side.webp" id="1_xsnv7"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_63a4a"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_ls8ds"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_ergpx"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_lovpi"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_xpsdn"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_6dlxg"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/coin_effect.gd" id="8_7xnjg"]
+
+[sub_resource type="Resource" id="Resource_4jdb5"]
+script = ExtResource("4_ergpx")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_m2gx7"]
+script = ExtResource("5_lovpi")
+resources = Array[ExtResource("4_ergpx")]([SubResource("Resource_4jdb5")])
+
+[sub_resource type="Resource" id="Resource_3bnvo"]
+script = ExtResource("7_6dlxg")
+points = 2
+description = "Grants 2 VP and 4 coins once."
+
+[sub_resource type="Resource" id="Resource_reryc"]
+script = ExtResource("8_7xnjg")
+coins = 4
+description = "Grants 2 VP and 4 coins once."
+
+[sub_resource type="Resource" id="Resource_slvd3"]
+script = ExtResource("3_ls8ds")
+cost = SubResource("Resource_m2gx7")
+effects = Array[ExtResource("6_xpsdn")]([SubResource("Resource_3bnvo"), SubResource("Resource_reryc")])
+
+[sub_resource type="Resource" id="Resource_y7cru"]
+script = ExtResource("4_ergpx")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_dbs7o"]
+script = ExtResource("5_lovpi")
+resources = Array[ExtResource("4_ergpx")]([SubResource("Resource_y7cru")])
+
+[sub_resource type="Resource" id="Resource_aaqte"]
+script = ExtResource("7_6dlxg")
+points = 3
+description = "Grants 3 VP and 4 coins once."
+
+[sub_resource type="Resource" id="Resource_wt21x"]
+script = ExtResource("8_7xnjg")
+coins = 4
+description = "Grants 3 VP and 4 coins once."
+
+[sub_resource type="Resource" id="Resource_per1x"]
+script = ExtResource("3_ls8ds")
+cost = SubResource("Resource_dbs7o")
+effects = Array[ExtResource("6_xpsdn")]([SubResource("Resource_aaqte"), SubResource("Resource_wt21x")])
+
+[sub_resource type="Resource" id="Resource_y6v1m"]
+script = ExtResource("4_ergpx")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_nq4s8"]
+script = ExtResource("4_ergpx")
+type = 6
+
+[sub_resource type="Resource" id="Resource_g7lkp"]
+script = ExtResource("5_lovpi")
+resources = Array[ExtResource("4_ergpx")]([SubResource("Resource_y6v1m"), SubResource("Resource_nq4s8")])
+
+[sub_resource type="Resource" id="Resource_3dfal"]
+script = ExtResource("7_6dlxg")
+points = 5
+description = "Grants 5 VP and 4 coins once."
+
+[sub_resource type="Resource" id="Resource_trfrm"]
+script = ExtResource("8_7xnjg")
+coins = 4
+description = "Grants 5 VP and 4 coins once."
+
+[sub_resource type="Resource" id="Resource_tn6c3"]
+script = ExtResource("3_ls8ds")
+cost = SubResource("Resource_g7lkp")
+effects = Array[ExtResource("6_xpsdn")]([SubResource("Resource_3dfal"), SubResource("Resource_trfrm")])
+
+[resource]
+script = ExtResource("2_63a4a")
+id = &"ephesos_b"
+asset_name = "Ephesos"
+city_name = "The Temple of Arthemis in Ephesus"
+side = 1
+art = ExtResource("1_xsnv7")
+starting_resource = 5
+stages = Array[ExtResource("3_ls8ds")]([SubResource("Resource_slvd3"), SubResource("Resource_per1x"), SubResource("Resource_tn6c3")])

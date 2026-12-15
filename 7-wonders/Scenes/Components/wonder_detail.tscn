@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/wonder_detail_view.gd" id="1_detail"]
+
+[node name="WonderDetail" type="VBoxContainer"]
+offset_right = 1000.0
+offset_bottom = 700.0
+theme_override_constants/separation = 12
+script = ExtResource("1_detail")
+
+[node name="Art" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+stretch_mode = 3
+
+[node name="Effects" type="PanelContainer" parent="."]
+theme_type_variation = &"InsetPanel"
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Words" type="VBoxContainer" parent="Effects"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Effects/Words"]
+theme_type_variation = &"Heading"
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Produces" type="Label" parent="Effects/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Stages" type="GridContainer" parent="Effects/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 6
+columns = 4

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/STOCKADE.jpg" id="1_kotq2"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_md1tp"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_bk7mw"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_lxbnu"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_h7he6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_8t5ls"]
+
+[sub_resource type="Resource" id="Resource_2xglu"]
+script = ExtResource("2_md1tp")
+type = 3
+
+[sub_resource type="Resource" id="Resource_wj3lk"]
+script = ExtResource("3_bk7mw")
+resources = Array[ExtResource("2_md1tp")]([SubResource("Resource_2xglu")])
+
+[sub_resource type="Resource" id="Resource_vpjhi"]
+script = ExtResource("5_h7he6")
+description = "Grants 1 military shield."
+
+[resource]
+script = ExtResource("6_8t5ls")
+id = &"stockade"
+title = "Stockade"
+color = 4
+art = ExtResource("1_kotq2")
+cost = SubResource("Resource_wj3lk")
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_lxbnu")]([SubResource("Resource_vpjhi")])

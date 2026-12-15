@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/SCIENTISTS_GUILD.jpg" id="1_yc48u"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_6rlkb"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_482pp"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_osawc"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_wryr8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_l7afc"]
+
+[sub_resource type="Resource" id="Resource_2plg5"]
+script = ExtResource("2_6rlkb")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_pd7ho"]
+script = ExtResource("2_6rlkb")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_bo7yq"]
+script = ExtResource("2_6rlkb")
+type = 5
+
+[sub_resource type="Resource" id="Resource_vnxvo"]
+script = ExtResource("3_482pp")
+resources = Array[ExtResource("2_6rlkb")]([SubResource("Resource_2plg5"), SubResource("Resource_pd7ho"), SubResource("Resource_bo7yq")])
+
+[sub_resource type="Resource" id="Resource_j1qba"]
+script = ExtResource("5_wryr8")
+wildcard = true
+description = "Grants 1 science symbol of your choice — Tablet, Compass or Gear — chosen at the end of the game."
+
+[resource]
+script = ExtResource("6_l7afc")
+id = &"scientists_guild"
+title = "Scientists Guild"
+age = 3
+color = 6
+art = ExtResource("1_yc48u")
+cost = SubResource("Resource_vnxvo")
+effects = Array[ExtResource("4_osawc")]([SubResource("Resource_j1qba")])

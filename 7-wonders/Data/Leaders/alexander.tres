@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/ALEXANDER.jpg" id="1_i1w56"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_yi1ll"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_victory_token_score_effect.gd" id="3_t1tvt"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_54tnw"]
+
+[sub_resource type="Resource" id="Resource_f1m0s"]
+script = ExtResource("3_t1tvt")
+description = "At game end, 1 more victory point for each military victory token you hold."
+
+[resource]
+script = ExtResource("4_54tnw")
+id = &"alexander"
+title = "Alexander"
+art = ExtResource("1_i1w56")
+cost = 3
+effects = Array[ExtResource("2_yi1ll")]([SubResource("Resource_f1m0s")])

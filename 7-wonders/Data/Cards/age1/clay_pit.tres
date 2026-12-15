@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/CLAY_PIT.jpg" id="1_x3w08"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_c15kc"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_a8uum"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_5o3kw"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_uc1ui"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_utj1n"]
+
+[sub_resource type="Resource" id="Resource_nt5rk"]
+script = ExtResource("3_a8uum")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_7l7va"]
+script = ExtResource("2_c15kc")
+
+[sub_resource type="Resource" id="Resource_0cs8s"]
+script = ExtResource("2_c15kc")
+type = 1
+
+[sub_resource type="Resource" id="Resource_ttdnb"]
+script = ExtResource("5_uc1ui")
+mode = 1
+resources = Array[ExtResource("2_c15kc")]([SubResource("Resource_7l7va"), SubResource("Resource_0cs8s")])
+description = "Produces 1 Clay or 1 Ore each turn, not both."
+
+[resource]
+script = ExtResource("6_utj1n")
+id = &"clay_pit"
+title = "Clay Pit"
+art = ExtResource("1_x3w08")
+cost = SubResource("Resource_nt5rk")
+copies_at_player_counts = Array[int]([3])
+effects = Array[ExtResource("4_5o3kw")]([SubResource("Resource_ttdnb")])

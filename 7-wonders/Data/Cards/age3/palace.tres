@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/PALACE.jpg" id="1_57jak"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_mnske"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_amhy8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_sq7y4"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_dro47"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_i6w05"]
+
+[sub_resource type="Resource" id="Resource_37ia2"]
+script = ExtResource("2_mnske")
+type = 3
+
+[sub_resource type="Resource" id="Resource_3gnv7"]
+script = ExtResource("2_mnske")
+type = 2
+
+[sub_resource type="Resource" id="Resource_qv2ac"]
+script = ExtResource("2_mnske")
+type = 1
+
+[sub_resource type="Resource" id="Resource_icbg4"]
+script = ExtResource("2_mnske")
+
+[sub_resource type="Resource" id="Resource_7k7o1"]
+script = ExtResource("2_mnske")
+type = 4
+
+[sub_resource type="Resource" id="Resource_wobkk"]
+script = ExtResource("2_mnske")
+type = 5
+
+[sub_resource type="Resource" id="Resource_x4v1t"]
+script = ExtResource("2_mnske")
+type = 6
+
+[sub_resource type="Resource" id="Resource_yk50v"]
+script = ExtResource("3_amhy8")
+resources = Array[ExtResource("2_mnske")]([SubResource("Resource_37ia2"), SubResource("Resource_3gnv7"), SubResource("Resource_qv2ac"), SubResource("Resource_icbg4"), SubResource("Resource_7k7o1"), SubResource("Resource_wobkk"), SubResource("Resource_x4v1t")])
+
+[sub_resource type="Resource" id="Resource_v0khn"]
+script = ExtResource("5_dro47")
+points = 8
+description = "Grants 8 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_i6w05")
+id = &"palace"
+title = "Palace"
+age = 3
+color = 2
+art = ExtResource("1_57jak")
+cost = SubResource("Resource_yk50v")
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_sq7y4")]([SubResource("Resource_v0khn")])

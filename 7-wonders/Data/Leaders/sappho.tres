@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/SAPPHO.jpg" id="1_6oqcu"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_boy4w"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="3_p4fir"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_8lrno"]
+
+[sub_resource type="Resource" id="Resource_p5ey5"]
+script = ExtResource("3_p4fir")
+points = 2
+description = "2 victory points."
+
+[resource]
+script = ExtResource("4_8lrno")
+id = &"sappho"
+title = "Sappho"
+art = ExtResource("1_6oqcu")
+cost = 1
+effects = Array[ExtResource("2_boy4w")]([SubResource("Resource_p5ey5")])

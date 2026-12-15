@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/table_view.gd" id="1_table"]
+[ext_resource type="PackedScene" path="res://Scenes/Game/player_area.tscn" id="2_area"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/seat_popup.tscn" id="3_popup"]
+[ext_resource type="PackedScene" path="res://Scenes/Game/hand.tscn" id="4_hand"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/detail_popup.tscn" id="5_detail"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/city_fold.tscn" id="6_fold"]
+
+[node name="Table" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_table")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Opponents" type="HBoxContainer" parent="Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Bottom" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Own" parent="Rows/Bottom" instance=ExtResource("2_area")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Hand" parent="Rows/Bottom" instance=ExtResource("4_hand")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="Popup" parent="." instance=ExtResource("3_popup")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Fold" parent="." instance=ExtResource("6_fold")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="Detail" parent="." instance=ExtResource("5_detail")]
+unique_name_in_owner = true
+layout_mode = 1

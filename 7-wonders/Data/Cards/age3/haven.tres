@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/HAVEN.jpg" id="1_71j8k"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_2wqlk"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_c4oqw"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_pfpkc"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_umiwb"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_uukof"]
+
+[sub_resource type="Resource" id="Resource_b850t"]
+script = ExtResource("2_2wqlk")
+type = 3
+
+[sub_resource type="Resource" id="Resource_dm14r"]
+script = ExtResource("2_2wqlk")
+type = 1
+
+[sub_resource type="Resource" id="Resource_tlxsp"]
+script = ExtResource("2_2wqlk")
+type = 6
+
+[sub_resource type="Resource" id="Resource_fq1dy"]
+script = ExtResource("3_c4oqw")
+resources = Array[ExtResource("2_2wqlk")]([SubResource("Resource_b850t"), SubResource("Resource_dm14r"), SubResource("Resource_tlxsp")])
+
+[sub_resource type="Resource" id="Resource_5t81m"]
+script = ExtResource("5_umiwb")
+colors = Array[int]([0])
+coins_per_card = 1
+points_per_card = 1
+description = "When built, grants 1 coin per brown card in your city. At the end of the game, 1 VP per brown card."
+
+[resource]
+script = ExtResource("6_uukof")
+id = &"haven"
+title = "Haven"
+age = 3
+color = 3
+art = ExtResource("1_71j8k")
+cost = SubResource("Resource_fq1dy")
+chain_from = Array[StringName]([&"forum"])
+copies_at_player_counts = Array[int]([3, 4])
+effects = Array[ExtResource("4_pfpkc")]([SubResource("Resource_5t81m")])

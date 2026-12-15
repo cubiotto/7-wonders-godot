@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Roma_day_side.webp" id="1_a3gij"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_hmbbq"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/leader_cost_effect.gd" id="3_2jcqn"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="4_iv1r7"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="5_rtqa3"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="6_rvebf"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="7_3brcr"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="8_sjg8i"]
+
+[sub_resource type="Resource" id="Resource_6oxbu"]
+script = ExtResource("3_2jcqn")
+is_free = true
+description = "The board produces nothing, but you recruit every leader free."
+
+[sub_resource type="Resource" id="Resource_igomo"]
+script = ExtResource("6_rvebf")
+type = 3
+
+[sub_resource type="Resource" id="Resource_hx18b"]
+script = ExtResource("6_rvebf")
+type = 1
+
+[sub_resource type="Resource" id="Resource_71wkt"]
+script = ExtResource("6_rvebf")
+
+[sub_resource type="Resource" id="Resource_0oodi"]
+script = ExtResource("7_3brcr")
+resources = Array[ExtResource("6_rvebf")]([SubResource("Resource_igomo"), SubResource("Resource_hx18b"), SubResource("Resource_71wkt")])
+
+[sub_resource type="Resource" id="Resource_vk23i"]
+script = ExtResource("8_sjg8i")
+points = 4
+description = "4 victory points."
+
+[sub_resource type="Resource" id="Resource_hmn2g"]
+script = ExtResource("5_rtqa3")
+cost = SubResource("Resource_0oodi")
+effects = Array[ExtResource("2_hmbbq")]([SubResource("Resource_vk23i")])
+
+[sub_resource type="Resource" id="Resource_pgfja"]
+script = ExtResource("6_rvebf")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_py2c8"]
+script = ExtResource("6_rvebf")
+
+[sub_resource type="Resource" id="Resource_jfxkl"]
+script = ExtResource("6_rvebf")
+type = 6
+
+[sub_resource type="Resource" id="Resource_7l0nc"]
+script = ExtResource("7_3brcr")
+resources = Array[ExtResource("6_rvebf")]([SubResource("Resource_pgfja"), SubResource("Resource_py2c8"), SubResource("Resource_jfxkl")])
+
+[sub_resource type="Resource" id="Resource_427ix"]
+script = ExtResource("8_sjg8i")
+points = 6
+description = "6 victory points."
+
+[sub_resource type="Resource" id="Resource_ca8a3"]
+script = ExtResource("5_rtqa3")
+cost = SubResource("Resource_7l0nc")
+effects = Array[ExtResource("2_hmbbq")]([SubResource("Resource_427ix")])
+
+[resource]
+script = ExtResource("4_iv1r7")
+id = &"roma_a"
+asset_name = "Roma"
+city_name = "The Colosseum of Roma"
+art = ExtResource("1_a3gij")
+produces_resource = false
+board_effects = Array[ExtResource("2_hmbbq")]([SubResource("Resource_6oxbu")])
+stages = Array[ExtResource("5_rtqa3")]([SubResource("Resource_hmn2g"), SubResource("Resource_ca8a3")])

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/COURTHOUSE.jpg" id="1_j0dbs"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_00d2f"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_y2y5f"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_p64al"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_6roxs"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_jgsml"]
+
+[sub_resource type="Resource" id="Resource_ekexe"]
+script = ExtResource("2_00d2f")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_51d63"]
+script = ExtResource("2_00d2f")
+type = 6
+
+[sub_resource type="Resource" id="Resource_r4tuc"]
+script = ExtResource("3_y2y5f")
+resources = Array[ExtResource("2_00d2f")]([SubResource("Resource_ekexe"), SubResource("Resource_51d63")])
+
+[sub_resource type="Resource" id="Resource_n48rp"]
+script = ExtResource("5_6roxs")
+points = 4
+description = "Grants 4 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_jgsml")
+id = &"courthouse"
+title = "Courthouse"
+age = 2
+color = 2
+art = ExtResource("1_j0dbs")
+cost = SubResource("Resource_r4tuc")
+chain_from = Array[StringName]([&"scriptorium"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_p64al")]([SubResource("Resource_n48rp")])

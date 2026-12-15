@@ -1,0 +1,77 @@
+{
+  "_about": "Leaders expansion, 2nd edition. Transcribed in LD1 from the card faces (Tabletop Simulator sheet 28, slot = CardID % 100) and the effects sheet; see docs/19. Standard leaders only: Expert waits for LD9, Cities is out of scope. Built by Tools/build_leader_resources.gd. Edit this, never the .tres.",
+  "leaders": [
+    {"id": "alexander", "title": "Alexander", "slot": 41, "art": "res://Assets/Cards/Leaders/ALEXANDER.jpg", "cost": 3, "text": "At game end, 1 more victory point for each military victory token you hold.", "effects": [{"kind": "per_victory_token", "points": 1}]},
+    {"id": "amytis", "title": "Amytis", "slot": 32, "art": "res://Assets/Cards/Leaders/AMYTIS.jpg", "cost": 4, "text": "At game end, 2 victory points for each wonder stage you have built.", "effects": [{"kind": "per_stage", "points": 2}]},
+    {"id": "archimedes", "title": "Archimedes", "slot": 53, "art": "res://Assets/Cards/Leaders/ARCHIMEDES.jpg", "cost": 4, "text": "Green cards cost you 1 resource less, of your choice.", "effects": [{"kind": "discount", "color": "green"}]},
+    {"id": "aristotle", "title": "Aristotle", "slot": 11, "art": "res://Assets/Cards/Leaders/ARISTOTLE.jpg", "cost": 3, "text": "At game end, 3 more victory points for each set of 3 different science symbols.", "effects": [{"kind": "science_set", "points": 3}]},
+    {"id": "bilkis", "title": "Bilkis", "slot": 1, "art": "res://Assets/Cards/Leaders/BILKIS.jpg", "cost": 4, "text": "Once a turn, buy any one resource from the bank for 1 coin.", "effects": [{"kind": "bank_resource", "price": 1}]},
+    {"id": "caesar", "title": "Caesar", "slot": 48, "art": "res://Assets/Cards/Leaders/CAESAR.jpg", "cost": 5, "text": "2 shields.", "effects": [{"kind": "shields", "amount": 2}]},
+    {"id": "cleopatra", "title": "Cleopatra", "slot": 10, "art": "res://Assets/Cards/Leaders/CLEOPATRA.jpg", "cost": 4, "text": "5 victory points.", "effects": [{"kind": "points", "amount": 5}]},
+    {"id": "croesus", "title": "Croesus", "slot": 49, "art": "res://Assets/Cards/Leaders/CROESUS.jpg", "cost": 1, "text": "Take 6 coins from the bank when you recruit him.", "effects": [{"kind": "coins", "amount": 6}]},
+    {"id": "euclid", "title": "Euclid", "slot": 37, "art": "res://Assets/Cards/Leaders/EUCLID.jpg", "cost": 5, "text": "A science symbol: the compass.", "effects": [{"kind": "science", "symbol": "compass"}]},
+    {"id": "hammurabi", "title": "Hammurabi", "slot": 28, "art": "res://Assets/Cards/Leaders/HAMMURABI.jpg", "cost": 2, "text": "Blue cards cost you 1 resource less, of your choice.", "effects": [{"kind": "discount", "color": "blue"}]},
+    {"id": "hannibal", "title": "Hannibal", "slot": 4, "art": "res://Assets/Cards/Leaders/HANNIBAL.jpg", "cost": 2, "text": "1 shield.", "effects": [{"kind": "shields", "amount": 1}]},
+    {"id": "hiram", "title": "Hiram", "slot": 54, "art": "res://Assets/Cards/Leaders/HIRAM.jpg", "cost": 3, "text": "At game end, 2 victory points for each purple card in your city.", "effects": [{"kind": "per_card", "color": "purple", "points": 2}]},
+    {"id": "hypatia", "title": "Hypatia", "slot": 38, "art": "res://Assets/Cards/Leaders/HYPATIA.jpg", "cost": 4, "text": "At game end, 1 victory point for each green card in your city.", "effects": [{"kind": "per_card", "color": "green", "points": 1}]},
+    {"id": "imhotep", "title": "Imhotep", "slot": 14, "art": "res://Assets/Cards/Leaders/IMHOTEP.jpg", "cost": 3, "text": "Each wonder stage costs you 1 resource less, of your choice.", "effects": [{"kind": "discount", "color": "wonder"}]},
+    {"id": "justinian", "title": "Justinian", "slot": 5, "art": "res://Assets/Cards/Leaders/JUSTINIAN.jpg", "cost": 3, "text": "At game end, 3 victory points for each set of a blue, a red and a green card.", "effects": [{"kind": "colour_set", "colors": ["blue", "red", "green"], "points": 3}]},
+    {"id": "leonidas", "title": "Leonidas", "slot": 45, "art": "res://Assets/Cards/Leaders/LEONIDAS.jpg", "cost": 2, "text": "Red cards cost you 1 resource less, of your choice.", "effects": [{"kind": "discount", "color": "red"}]},
+    {"id": "maecenas", "title": "Maecenas", "slot": 46, "art": "res://Assets/Cards/Leaders/MAECENAS.jpg", "cost": 1, "text": "Every leader you recruit after him is free.", "effects": [{"kind": "leader_cost", "free": true}]},
+    {"id": "midas", "title": "Midas", "slot": 23, "art": "res://Assets/Cards/Leaders/MIDAS.jpg", "cost": 3, "text": "At game end, 1 more victory point for every 3 coins you hold.", "effects": [{"kind": "coins_score", "per": 3, "points": 1}]},
+    {"id": "nebuchadnezzar", "title": "Nebuchadnezzar", "slot": 2, "art": "res://Assets/Cards/Leaders/NEBUCHADNEZZAR.jpg", "cost": 4, "text": "At game end, 1 victory point for each blue card in your city.", "effects": [{"kind": "per_card", "color": "blue", "points": 1}]},
+    {"id": "nefertiti", "title": "Nefertiti", "slot": 44, "art": "res://Assets/Cards/Leaders/NEFERTITI.jpg", "cost": 3, "text": "4 victory points.", "effects": [{"kind": "points", "amount": 4}]},
+    {"id": "nero", "title": "Nero", "slot": 43, "art": "res://Assets/Cards/Leaders/NERO.jpg", "cost": 1, "text": "Take 2 coins each time you win a military victory token.", "effects": [{"kind": "coin_trigger", "on": "victory", "coins": 2}]},
+    {"id": "pericles", "title": "Pericles", "slot": 52, "art": "res://Assets/Cards/Leaders/PERICLES.jpg", "cost": 6, "text": "At game end, 2 victory points for each red card in your city.", "effects": [{"kind": "per_card", "color": "red", "points": 2}]},
+    {"id": "phidias", "title": "Phidias", "slot": 17, "art": "res://Assets/Cards/Leaders/PHIDIAS.jpg", "cost": 3, "text": "At game end, 1 victory point for each brown card in your city.", "effects": [{"kind": "per_card", "color": "brown", "points": 1}]},
+    {"id": "plato", "title": "Plato", "slot": 16, "art": "res://Assets/Cards/Leaders/PLATO.jpg", "cost": 4, "text": "At game end, 7 victory points for each set of one card of every colour.", "effects": [{"kind": "colour_set", "colors": ["brown", "grey", "blue", "yellow", "red", "green", "purple"], "points": 7}]},
+    {"id": "praxiteles", "title": "Praxiteles", "slot": 47, "art": "res://Assets/Cards/Leaders/PRAXITELES.jpg", "cost": 3, "text": "At game end, 2 victory points for each grey card in your city.", "effects": [{"kind": "per_card", "color": "grey", "points": 2}]},
+    {"id": "ptolemy", "title": "Ptolemy", "slot": 0, "art": "res://Assets/Cards/Leaders/PTOLEMY.jpg", "cost": 5, "text": "A science symbol: the tablet.", "effects": [{"kind": "science", "symbol": "tablet"}]},
+    {"id": "pythagoras", "title": "Pythagoras", "slot": 18, "art": "res://Assets/Cards/Leaders/PYTHAGORAS.jpg", "cost": 5, "text": "A science symbol: the gear.", "effects": [{"kind": "science", "symbol": "gear"}]},
+    {"id": "ramses", "title": "Ramses", "slot": 15, "art": "res://Assets/Cards/Leaders/RAMSES.jpg", "cost": 5, "text": "You build every purple card free.", "effects": [{"kind": "free_colour", "color": "purple"}]},
+    {"id": "sappho", "title": "Sappho", "slot": 50, "art": "res://Assets/Cards/Leaders/SAPPHO.jpg", "cost": 1, "text": "2 victory points.", "effects": [{"kind": "points", "amount": 2}]},
+    {"id": "solomon", "title": "Solomon", "slot": 34, "art": "res://Assets/Cards/Leaders/SOLOMON.jpg", "cost": 3, "text": "At the end of the turn you recruit him, build one card from the discard pile free.", "effects": [{"kind": "dig"}]},
+    {"id": "varro", "title": "Varro", "slot": 21, "art": "res://Assets/Cards/Leaders/VARRO.jpg", "cost": 3, "text": "At game end, 1 victory point for each yellow card in your city.", "effects": [{"kind": "per_card", "color": "yellow", "points": 1}]},
+    {"id": "vitruvius", "title": "Vitruvius", "slot": 35, "art": "res://Assets/Cards/Leaders/VITRUVIUS.jpg", "cost": 1, "text": "Take 2 coins each time you build a card free through a chain.", "effects": [{"kind": "coin_trigger", "on": "chain", "coins": 2}]},
+    {"id": "xenophon", "title": "Xenophon", "slot": 39, "art": "res://Assets/Cards/Leaders/XENOPHON.jpg", "cost": 2, "text": "Take 2 coins each time you build a yellow card.", "effects": [{"kind": "coin_trigger", "on": "colour", "color": "yellow", "coins": 2}]},
+    {"id": "zenobia", "title": "Zenobia", "slot": 51, "art": "res://Assets/Cards/Leaders/ZENOBIA.jpg", "cost": 2, "text": "3 victory points.", "effects": [{"kind": "points", "amount": 3}]}
+  ],
+  "wonders": [
+    {
+      "id": "roma_a", "asset_name": "Roma", "city_name": "The Colosseum of Roma", "side": "A",
+      "art": "res://Assets/Wonders/Roma_day_side.webp", "resource": "none",
+      "board": {"text": "The board produces nothing, but you recruit every leader free.", "effects": [{"kind": "leader_cost", "free": true}]},
+      "stages": [
+        {"price": ["wood", "ore", "clay"], "text": "4 victory points.", "effects": [{"kind": "points", "amount": 4}]},
+        {"price": ["stone", "stone", "clay", "textile"], "text": "6 victory points.", "effects": [{"kind": "points", "amount": 6}]}
+      ]
+    },
+    {
+      "id": "roma_b", "asset_name": "Roma", "city_name": "The Colosseum of Roma", "side": "B",
+      "art": "res://Assets/Wonders/Roma_night_side.webp", "resource": "none",
+      "board": {"text": "The board produces nothing. Your leaders cost you 2 coins less, and your neighbours' cost them 1 coin less. In Age III you keep the leader you do not play.", "effects": [{"kind": "leader_cost", "own": 2, "neighbours": 1}, {"kind": "keep_leaders"}]},
+      "stages": [
+        {"price": ["wood", "clay"], "text": "Take 5 coins, and draw 4 leaders from the box into your hand.", "effects": [{"kind": "coins", "amount": 5}, {"kind": "draw_leaders", "count": 4}]},
+        {"price": ["stone", "clay", "glass"], "text": "Recruit one more leader, paying its cost, and 3 victory points.", "effects": [{"kind": "extra_recruit"}, {"kind": "points", "amount": 3}]},
+        {"price": ["stone", "stone", "papyrus"], "text": "Recruit one more leader, paying its cost, and 3 victory points.", "effects": [{"kind": "extra_recruit"}, {"kind": "points", "amount": 3}]}
+      ]
+    },
+    {
+      "id": "abusimbel_a", "asset_name": "AbuSimbel", "city_name": "The Great Temple of Abu Simbel", "side": "A",
+      "art": "res://Assets/Wonders/AbuSimbel_day_side.webp", "resource": "papyrus",
+      "stages": [
+        {"price": ["stone", "clay"], "text": "3 victory points.", "effects": [{"kind": "points", "amount": 3}]},
+        {"price": ["wood", "ore"], "text": "5 victory points.", "effects": [{"kind": "points", "amount": 5}]},
+        {"price": ["stone", "stone", "glass", "textile"], "text": "Bury one of your leaders: at game end it scores twice its cost.", "effects": [{"kind": "bury"}]}
+      ]
+    },
+    {
+      "id": "abusimbel_b", "asset_name": "AbuSimbel", "city_name": "The Great Temple of Abu Simbel", "side": "B",
+      "art": "res://Assets/Wonders/AbuSimbel_night_side.webp", "resource": "papyrus",
+      "stages": [
+        {"price": ["clay", "clay", "textile"], "text": "Bury one of your leaders: at game end it scores twice its cost.", "effects": [{"kind": "bury"}]},
+        {"price": ["wood", "wood", "glass"], "text": "Bury one of your leaders: at game end it scores twice its cost.", "effects": [{"kind": "bury"}]}
+      ]
+    }
+  ]
+}

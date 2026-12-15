@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/SOLOMON.jpg" id="1_hbbr4"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_r663j"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/free_build_effect.gd" id="3_x0j20"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_ovx7b"]
+
+[sub_resource type="Resource" id="Resource_dl4uq"]
+script = ExtResource("3_x0j20")
+source = 1
+description = "At the end of the turn you recruit him, build one card from the discard pile free."
+
+[resource]
+script = ExtResource("4_ovx7b")
+id = &"solomon"
+title = "Solomon"
+art = ExtResource("1_hbbr4")
+cost = 3
+effects = Array[ExtResource("2_r663j")]([SubResource("Resource_dl4uq")])

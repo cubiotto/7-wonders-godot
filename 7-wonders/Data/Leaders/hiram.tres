@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/HIRAM.jpg" id="1_ipvhi"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_0rcbn"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="3_b6buf"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_o6b6p"]
+
+[sub_resource type="Resource" id="Resource_gprbw"]
+script = ExtResource("3_b6buf")
+colors = Array[int]([6])
+points_per_card = 2
+description = "At game end, 2 victory points for each purple card in your city."
+
+[resource]
+script = ExtResource("4_o6b6p")
+id = &"hiram"
+title = "Hiram"
+art = ExtResource("1_ipvhi")
+cost = 3
+effects = Array[ExtResource("2_0rcbn")]([SubResource("Resource_gprbw")])

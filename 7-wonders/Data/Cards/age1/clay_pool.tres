@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/CLAY_POOL.jpg" id="1_llf8u"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_h3cbt"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_ojmy5"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_4thva"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_yygpp"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_4u52m"]
+
+[sub_resource type="Resource" id="Resource_evaaj"]
+script = ExtResource("3_ojmy5")
+
+[sub_resource type="Resource" id="Resource_xlp07"]
+script = ExtResource("2_h3cbt")
+
+[sub_resource type="Resource" id="Resource_gedkn"]
+script = ExtResource("5_yygpp")
+resources = Array[ExtResource("2_h3cbt")]([SubResource("Resource_xlp07")])
+description = "Produces 1 Clay."
+
+[resource]
+script = ExtResource("6_4u52m")
+id = &"clay_pool"
+title = "Clay Pool"
+art = ExtResource("1_llf8u")
+cost = SubResource("Resource_evaaj")
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_4thva")]([SubResource("Resource_gedkn")])

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/MAGISTRATES_GUILD.jpg" id="1_lyqld"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_of0vf"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_k67ok"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_oi3kp"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_krtm6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_fghyd"]
+
+[sub_resource type="Resource" id="Resource_7pg11"]
+script = ExtResource("2_of0vf")
+type = 3
+amount = 3
+
+[sub_resource type="Resource" id="Resource_pyhda"]
+script = ExtResource("2_of0vf")
+type = 2
+
+[sub_resource type="Resource" id="Resource_pqj64"]
+script = ExtResource("2_of0vf")
+type = 6
+
+[sub_resource type="Resource" id="Resource_2i5ao"]
+script = ExtResource("3_k67ok")
+resources = Array[ExtResource("2_of0vf")]([SubResource("Resource_7pg11"), SubResource("Resource_pyhda"), SubResource("Resource_pqj64")])
+
+[sub_resource type="Resource" id="Resource_kc3ol"]
+script = ExtResource("5_krtm6")
+colors = Array[int]([2])
+scope = 1
+points_per_card = 1
+description = "Grants 1 VP per blue card in your two neighbours' cities."
+
+[resource]
+script = ExtResource("6_fghyd")
+id = &"magistrates_guild"
+title = "Magistrates Guild"
+age = 3
+color = 6
+art = ExtResource("1_lyqld")
+cost = SubResource("Resource_2i5ao")
+effects = Array[ExtResource("4_oi3kp")]([SubResource("Resource_kc3ol")])

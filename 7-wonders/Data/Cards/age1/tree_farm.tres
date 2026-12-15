@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/TREE_FARM.jpg" id="1_1y154"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_lxtqy"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_26kgx"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_a03ai"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_ljao5"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_jtr4p"]
+
+[sub_resource type="Resource" id="Resource_rb2lr"]
+script = ExtResource("3_26kgx")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_5xlqb"]
+script = ExtResource("2_lxtqy")
+type = 3
+
+[sub_resource type="Resource" id="Resource_5ipyj"]
+script = ExtResource("2_lxtqy")
+
+[sub_resource type="Resource" id="Resource_pacef"]
+script = ExtResource("5_ljao5")
+mode = 1
+resources = Array[ExtResource("2_lxtqy")]([SubResource("Resource_5xlqb"), SubResource("Resource_5ipyj")])
+description = "Produces 1 Wood or 1 Clay each turn, not both."
+
+[resource]
+script = ExtResource("6_jtr4p")
+id = &"tree_farm"
+title = "Tree Farm"
+art = ExtResource("1_1y154")
+cost = SubResource("Resource_rb2lr")
+copies_at_player_counts = Array[int]([6])
+effects = Array[ExtResource("4_a03ai")]([SubResource("Resource_pacef")])

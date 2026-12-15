@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/AQUEDUCT.jpg" id="1_h4jib"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_xhmgg"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_edkth"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_fkv64"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_iapi6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_11lq4"]
+
+[sub_resource type="Resource" id="Resource_7no4j"]
+script = ExtResource("2_xhmgg")
+type = 2
+amount = 3
+
+[sub_resource type="Resource" id="Resource_07l1v"]
+script = ExtResource("3_edkth")
+resources = Array[ExtResource("2_xhmgg")]([SubResource("Resource_7no4j")])
+
+[sub_resource type="Resource" id="Resource_jb8mn"]
+script = ExtResource("5_iapi6")
+points = 5
+description = "Grants 5 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_11lq4")
+id = &"aqueduct"
+title = "Aqueduct"
+age = 2
+color = 2
+art = ExtResource("1_h4jib")
+cost = SubResource("Resource_07l1v")
+chain_from = Array[StringName]([&"baths"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_fkv64")]([SubResource("Resource_jb8mn")])

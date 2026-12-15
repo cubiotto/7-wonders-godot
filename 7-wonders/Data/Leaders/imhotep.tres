@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/IMHOTEP.jpg" id="1_7d23a"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_8gqia"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/resource_discount_effect.gd" id="3_ept33"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_nf0ck"]
+
+[sub_resource type="Resource" id="Resource_a2gvg"]
+script = ExtResource("3_ept33")
+target = 1
+description = "Each wonder stage costs you 1 resource less, of your choice."
+
+[resource]
+script = ExtResource("4_nf0ck")
+id = &"imhotep"
+title = "Imhotep"
+art = ExtResource("1_7d23a")
+cost = 3
+effects = Array[ExtResource("2_8gqia")]([SubResource("Resource_a2gvg")])

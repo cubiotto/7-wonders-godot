@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/wonder_board_view.gd" id="1_wonder"]
+
+[node name="WonderBoard" type="VBoxContainer"]
+offset_right = 320.0
+offset_bottom = 180.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+script = ExtResource("1_wonder")
+
+[node name="Frame" type="AspectRatioContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+ratio = 2.0747
+alignment_horizontal = 0
+
+[node name="Tap" type="Button" parent="Frame"]
+theme_type_variation = &"ArtButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+
+[node name="Art" type="TextureRect" parent="Frame/Tap"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stages" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Overlay" type="MarginContainer" parent="Frame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/PHIDIAS.jpg" id="1_wbf5k"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_qdrm0"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="3_877pm"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_0xj7i"]
+
+[sub_resource type="Resource" id="Resource_7id1n"]
+script = ExtResource("3_877pm")
+colors = Array[int]([0])
+points_per_card = 1
+description = "At game end, 1 victory point for each brown card in your city."
+
+[resource]
+script = ExtResource("4_0xj7i")
+id = &"phidias"
+title = "Phidias"
+art = ExtResource("1_wbf5k")
+cost = 3
+effects = Array[ExtResource("2_qdrm0")]([SubResource("Resource_7id1n")])

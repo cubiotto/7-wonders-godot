@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Babylon_night_side.webp" id="1_iv8ix"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_5qaay"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_8fhk7"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_16ny1"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_kv02r"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_mbedt"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/play_seventh_card_effect.gd" id="7_gd4bm"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="8_27kgr"]
+
+[sub_resource type="Resource" id="Resource_xqo7x"]
+script = ExtResource("4_16ny1")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_8cm1p"]
+script = ExtResource("5_kv02r")
+resources = Array[ExtResource("4_16ny1")]([SubResource("Resource_xqo7x")])
+
+[sub_resource type="Resource" id="Resource_d6fes"]
+script = ExtResource("7_gd4bm")
+description = "You may play the seventh card of each age instead of discarding it, as an extra turn after everyone's sixth: build it, use it for a wonder stage, or sell it for 3 coins."
+
+[sub_resource type="Resource" id="Resource_fkei5"]
+script = ExtResource("3_8fhk7")
+cost = SubResource("Resource_8cm1p")
+effects = Array[ExtResource("6_mbedt")]([SubResource("Resource_d6fes")])
+
+[sub_resource type="Resource" id="Resource_vqkgu"]
+script = ExtResource("4_16ny1")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_xp2nt"]
+script = ExtResource("4_16ny1")
+type = 4
+
+[sub_resource type="Resource" id="Resource_u84a7"]
+script = ExtResource("5_kv02r")
+resources = Array[ExtResource("4_16ny1")]([SubResource("Resource_vqkgu"), SubResource("Resource_xp2nt")])
+
+[sub_resource type="Resource" id="Resource_usqig"]
+script = ExtResource("8_27kgr")
+wildcard = true
+description = "Grants 1 science symbol of your choice — Tablet, Compass or Gear — chosen at the end of the game."
+
+[sub_resource type="Resource" id="Resource_wpwkj"]
+script = ExtResource("3_8fhk7")
+cost = SubResource("Resource_u84a7")
+effects = Array[ExtResource("6_mbedt")]([SubResource("Resource_usqig")])
+
+[resource]
+script = ExtResource("2_5qaay")
+id = &"babylon_b"
+asset_name = "Babylon"
+city_name = "The Hanging Gardens of Babylon"
+side = 1
+art = ExtResource("1_iv8ix")
+starting_resource = 3
+stages = Array[ExtResource("3_8fhk7")]([SubResource("Resource_fkei5"), SubResource("Resource_wpwkj")])

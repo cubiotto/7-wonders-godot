@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/WELL.jpg" id="1_ubal5"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_16blu"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_warnl"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_084t6"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_bbtdc"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_6c3bf"]
+
+[sub_resource type="Resource" id="Resource_ki2li"]
+script = ExtResource("3_warnl")
+
+[sub_resource type="Resource" id="Resource_a5axf"]
+script = ExtResource("5_bbtdc")
+points = 3
+description = "Grants 3 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_6c3bf")
+id = &"well"
+title = "Well"
+color = 2
+art = ExtResource("1_ubal5")
+cost = SubResource("Resource_ki2li")
+chains_to = Array[StringName]([&"statue"])
+copies_at_player_counts = Array[int]([4, 7])
+effects = Array[ExtResource("4_084t6")]([SubResource("Resource_a5axf")])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/PLATO.jpg" id="1_bfqdy"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_jiynu"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/colour_set_score_effect.gd" id="3_17chl"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_iik46"]
+
+[sub_resource type="Resource" id="Resource_33lw1"]
+script = ExtResource("3_17chl")
+colors = Array[int]([0, 1, 2, 3, 4, 5, 6])
+points_per_set = 7
+description = "At game end, 7 victory points for each set of one card of every colour."
+
+[resource]
+script = ExtResource("4_iik46")
+id = &"plato"
+title = "Plato"
+art = ExtResource("1_bfqdy")
+cost = 4
+effects = Array[ExtResource("2_jiynu")]([SubResource("Resource_33lw1")])

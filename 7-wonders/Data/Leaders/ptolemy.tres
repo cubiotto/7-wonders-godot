@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/PTOLEMY.jpg" id="1_4wwt6"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_ee3oa"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="3_xtp22"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_1885e"]
+
+[sub_resource type="Resource" id="Resource_rxe4f"]
+script = ExtResource("3_xtp22")
+description = "A science symbol: the tablet."
+
+[resource]
+script = ExtResource("4_1885e")
+id = &"ptolemy"
+title = "Ptolemy"
+art = ExtResource("1_4wwt6")
+cost = 5
+effects = Array[ExtResource("2_ee3oa")]([SubResource("Resource_rxe4f")])

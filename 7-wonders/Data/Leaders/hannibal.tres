@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/HANNIBAL.jpg" id="1_1ohbr"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_hfdfs"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="3_vlvvv"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_lcspm"]
+
+[sub_resource type="Resource" id="Resource_7cssq"]
+script = ExtResource("3_vlvvv")
+description = "1 shield."
+
+[resource]
+script = ExtResource("4_lcspm")
+id = &"hannibal"
+title = "Hannibal"
+art = ExtResource("1_1ohbr")
+cost = 2
+effects = Array[ExtResource("2_hfdfs")]([SubResource("Resource_7cssq")])

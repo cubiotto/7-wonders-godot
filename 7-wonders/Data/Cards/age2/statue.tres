@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/STATUE.jpg" id="1_qsgpy"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_a3gru"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_5llhd"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_unkk7"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_xmbtl"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_decr8"]
+
+[sub_resource type="Resource" id="Resource_0v1ds"]
+script = ExtResource("2_a3gru")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_trgk5"]
+script = ExtResource("2_a3gru")
+type = 3
+
+[sub_resource type="Resource" id="Resource_ttq0t"]
+script = ExtResource("3_5llhd")
+resources = Array[ExtResource("2_a3gru")]([SubResource("Resource_0v1ds"), SubResource("Resource_trgk5")])
+
+[sub_resource type="Resource" id="Resource_v1flt"]
+script = ExtResource("5_xmbtl")
+points = 4
+description = "Grants 4 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_decr8")
+id = &"statue"
+title = "Statue"
+age = 2
+color = 2
+art = ExtResource("1_qsgpy")
+cost = SubResource("Resource_ttq0t")
+chain_from = Array[StringName]([&"well"])
+copies_at_player_counts = Array[int]([3, 7])
+effects = Array[ExtResource("4_unkk7")]([SubResource("Resource_v1flt")])

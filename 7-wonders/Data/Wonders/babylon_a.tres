@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Babylon_day_side.webp" id="1_u66rp"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_8wi32"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_ev7t6"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_ritv1"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_gbv86"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_gyww2"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_m7vac"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="8_62ho1"]
+
+[sub_resource type="Resource" id="Resource_xhqgf"]
+script = ExtResource("4_ritv1")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_2sy7p"]
+script = ExtResource("5_gbv86")
+resources = Array[ExtResource("4_ritv1")]([SubResource("Resource_xhqgf")])
+
+[sub_resource type="Resource" id="Resource_ta6to"]
+script = ExtResource("7_m7vac")
+points = 3
+description = "Grants 3 VP."
+
+[sub_resource type="Resource" id="Resource_m0hct"]
+script = ExtResource("3_ev7t6")
+cost = SubResource("Resource_2sy7p")
+effects = Array[ExtResource("6_gyww2")]([SubResource("Resource_ta6to")])
+
+[sub_resource type="Resource" id="Resource_e7gy6"]
+script = ExtResource("4_ritv1")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_olck3"]
+script = ExtResource("4_ritv1")
+type = 6
+
+[sub_resource type="Resource" id="Resource_c6xub"]
+script = ExtResource("5_gbv86")
+resources = Array[ExtResource("4_ritv1")]([SubResource("Resource_e7gy6"), SubResource("Resource_olck3")])
+
+[sub_resource type="Resource" id="Resource_5gf4e"]
+script = ExtResource("8_62ho1")
+wildcard = true
+description = "Grants 1 science symbol of your choice — Tablet, Compass or Gear — chosen at the end of the game."
+
+[sub_resource type="Resource" id="Resource_lu7k1"]
+script = ExtResource("3_ev7t6")
+cost = SubResource("Resource_c6xub")
+effects = Array[ExtResource("6_gyww2")]([SubResource("Resource_5gf4e")])
+
+[sub_resource type="Resource" id="Resource_gqh56"]
+script = ExtResource("4_ritv1")
+type = 3
+amount = 4
+
+[sub_resource type="Resource" id="Resource_8axyo"]
+script = ExtResource("5_gbv86")
+resources = Array[ExtResource("4_ritv1")]([SubResource("Resource_gqh56")])
+
+[sub_resource type="Resource" id="Resource_mhxo5"]
+script = ExtResource("7_m7vac")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_0jnln"]
+script = ExtResource("3_ev7t6")
+cost = SubResource("Resource_8axyo")
+effects = Array[ExtResource("6_gyww2")]([SubResource("Resource_mhxo5")])
+
+[resource]
+script = ExtResource("2_8wi32")
+id = &"babylon_a"
+asset_name = "Babylon"
+city_name = "The Hanging Gardens of Babylon"
+art = ExtResource("1_u66rp")
+starting_resource = 3
+stages = Array[ExtResource("3_ev7t6")]([SubResource("Resource_m0hct"), SubResource("Resource_lu7k1"), SubResource("Resource_0jnln")])

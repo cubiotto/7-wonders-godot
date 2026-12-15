@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/MAECENAS.jpg" id="1_rjfs7"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_d6owq"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/leader_cost_effect.gd" id="3_df8kr"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_ssx7v"]
+
+[sub_resource type="Resource" id="Resource_nhhch"]
+script = ExtResource("3_df8kr")
+is_free = true
+description = "Every leader you recruit after him is free."
+
+[resource]
+script = ExtResource("4_ssx7v")
+id = &"maecenas"
+title = "Maecenas"
+art = ExtResource("1_rjfs7")
+cost = 1
+effects = Array[ExtResource("2_d6owq")]([SubResource("Resource_nhhch")])

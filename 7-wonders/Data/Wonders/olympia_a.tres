@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="WonderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Wonders/Olympia_day_side.webp" id="1_tv7e3"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_data.gd" id="2_1cjjw"]
+[ext_resource type="Script" path="res://Scripts/Resources/wonder_stage.gd" id="3_0k4qc"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="4_vos4k"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="5_l8r3j"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="6_onca4"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="7_mtcme"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/first_of_colour_free_effect.gd" id="8_tft1j"]
+
+[sub_resource type="Resource" id="Resource_nj8u6"]
+script = ExtResource("4_vos4k")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_uwusr"]
+script = ExtResource("5_l8r3j")
+resources = Array[ExtResource("4_vos4k")]([SubResource("Resource_nj8u6")])
+
+[sub_resource type="Resource" id="Resource_tg1ha"]
+script = ExtResource("7_mtcme")
+points = 3
+description = "Grants 3 VP."
+
+[sub_resource type="Resource" id="Resource_c3xyp"]
+script = ExtResource("3_0k4qc")
+cost = SubResource("Resource_uwusr")
+effects = Array[ExtResource("6_onca4")]([SubResource("Resource_tg1ha")])
+
+[sub_resource type="Resource" id="Resource_o6w50"]
+script = ExtResource("4_vos4k")
+type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_yimq4"]
+script = ExtResource("5_l8r3j")
+resources = Array[ExtResource("4_vos4k")]([SubResource("Resource_o6w50")])
+
+[sub_resource type="Resource" id="Resource_fsaox"]
+script = ExtResource("8_tft1j")
+description = "The first card of each colour you build is free."
+
+[sub_resource type="Resource" id="Resource_1b7fj"]
+script = ExtResource("3_0k4qc")
+cost = SubResource("Resource_yimq4")
+effects = Array[ExtResource("6_onca4")]([SubResource("Resource_fsaox")])
+
+[sub_resource type="Resource" id="Resource_ih442"]
+script = ExtResource("4_vos4k")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_jvea2"]
+script = ExtResource("5_l8r3j")
+resources = Array[ExtResource("4_vos4k")]([SubResource("Resource_ih442")])
+
+[sub_resource type="Resource" id="Resource_y2lwf"]
+script = ExtResource("7_mtcme")
+points = 7
+description = "Grants 7 VP."
+
+[sub_resource type="Resource" id="Resource_7dxxk"]
+script = ExtResource("3_0k4qc")
+cost = SubResource("Resource_jvea2")
+effects = Array[ExtResource("6_onca4")]([SubResource("Resource_y2lwf")])
+
+[resource]
+script = ExtResource("2_1cjjw")
+id = &"olympia_a"
+asset_name = "Olympia"
+city_name = "The Statue of Zeus in Olympia"
+art = ExtResource("1_tv7e3")
+stages = Array[ExtResource("3_0k4qc")]([SubResource("Resource_c3xyp"), SubResource("Resource_1b7fj"), SubResource("Resource_7dxxk")])

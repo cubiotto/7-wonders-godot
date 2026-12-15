@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/LOOM.jpg" id="1_0biuu"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_htbbg"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_6gr62"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_cunc0"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_pu7sm"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_b2jr0"]
+
+[sub_resource type="Resource" id="Resource_7w2ln"]
+script = ExtResource("3_6gr62")
+
+[sub_resource type="Resource" id="Resource_eqju0"]
+script = ExtResource("2_htbbg")
+type = 6
+
+[sub_resource type="Resource" id="Resource_dnhkr"]
+script = ExtResource("5_pu7sm")
+resources = Array[ExtResource("2_htbbg")]([SubResource("Resource_eqju0")])
+description = "Produces 1 Textile."
+
+[resource]
+script = ExtResource("6_b2jr0")
+id = &"loom_2"
+title = "Loom"
+age = 2
+color = 1
+art = ExtResource("1_0biuu")
+cost = SubResource("Resource_7w2ln")
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_cunc0")]([SubResource("Resource_dnhkr")])

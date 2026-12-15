@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/APOTHECARY.jpg" id="1_02beq"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_3p7mf"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_hky0i"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_0pu1b"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_effect.gd" id="5_0fkto"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ex6fq"]
+
+[sub_resource type="Resource" id="Resource_k2h5p"]
+script = ExtResource("2_3p7mf")
+type = 6
+
+[sub_resource type="Resource" id="Resource_5fyna"]
+script = ExtResource("3_hky0i")
+resources = Array[ExtResource("2_3p7mf")]([SubResource("Resource_k2h5p")])
+
+[sub_resource type="Resource" id="Resource_v0ssv"]
+script = ExtResource("5_0fkto")
+symbol = 1
+description = "Grants 1 Compass."
+
+[resource]
+script = ExtResource("6_ex6fq")
+id = &"apothecary"
+title = "Apothecary"
+color = 5
+art = ExtResource("1_02beq")
+cost = SubResource("Resource_5fyna")
+chains_to = Array[StringName]([&"stables", &"dispensary"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_0pu1b")]([SubResource("Resource_v0ssv")])

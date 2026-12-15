@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/ARISTOTLE.jpg" id="1_sk6pj"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_uc8u2"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/science_set_bonus_effect.gd" id="3_6vtw7"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_dq72a"]
+
+[sub_resource type="Resource" id="Resource_mfq50"]
+script = ExtResource("3_6vtw7")
+description = "At game end, 3 more victory points for each set of 3 different science symbols."
+
+[resource]
+script = ExtResource("4_dq72a")
+id = &"aristotle"
+title = "Aristotle"
+art = ExtResource("1_sk6pj")
+cost = 3
+effects = Array[ExtResource("2_uc8u2")]([SubResource("Resource_mfq50")])

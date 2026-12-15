@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/LUDUS.jpg" id="1_xrubk"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_m4j3g"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_1gkw8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_lembi"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_card_score_effect.gd" id="5_rjrh0"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_uj1in"]
+
+[sub_resource type="Resource" id="Resource_vj53s"]
+script = ExtResource("2_m4j3g")
+type = 2
+
+[sub_resource type="Resource" id="Resource_0bdrd"]
+script = ExtResource("2_m4j3g")
+type = 1
+
+[sub_resource type="Resource" id="Resource_rmkr6"]
+script = ExtResource("3_1gkw8")
+resources = Array[ExtResource("2_m4j3g")]([SubResource("Resource_vj53s"), SubResource("Resource_0bdrd")])
+
+[sub_resource type="Resource" id="Resource_ixcqe"]
+script = ExtResource("5_rjrh0")
+colors = Array[int]([4])
+coins_per_card = 3
+points_per_card = 1
+description = "When built, grants 3 coins per red card in your city. At the end of the game, 1 VP per red card."
+
+[resource]
+script = ExtResource("6_uj1in")
+id = &"ludus"
+title = "Ludus"
+age = 3
+color = 3
+art = ExtResource("1_xrubk")
+cost = SubResource("Resource_rmkr6")
+copies_at_player_counts = Array[int]([5, 7])
+effects = Array[ExtResource("4_lembi")]([SubResource("Resource_ixcqe")])

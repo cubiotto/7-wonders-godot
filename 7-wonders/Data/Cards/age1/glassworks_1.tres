@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/GLASSWORKS.jpg" id="1_74ss6"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_jcykf"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_rhhqa"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_8fo7e"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_bqpp8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_ytyw0"]
+
+[sub_resource type="Resource" id="Resource_xk78r"]
+script = ExtResource("3_rhhqa")
+
+[sub_resource type="Resource" id="Resource_ma60v"]
+script = ExtResource("2_jcykf")
+type = 4
+
+[sub_resource type="Resource" id="Resource_wojee"]
+script = ExtResource("5_bqpp8")
+resources = Array[ExtResource("2_jcykf")]([SubResource("Resource_ma60v")])
+description = "Produces 1 Glass."
+
+[resource]
+script = ExtResource("6_ytyw0")
+id = &"glassworks_1"
+title = "Glassworks"
+color = 1
+art = ExtResource("1_74ss6")
+cost = SubResource("Resource_xk78r")
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_8fo7e")]([SubResource("Resource_wojee")])

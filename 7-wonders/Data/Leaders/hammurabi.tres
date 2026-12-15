@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/HAMMURABI.jpg" id="1_2bmyl"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_ap4xn"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/resource_discount_effect.gd" id="3_16g2g"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_cfskf"]
+
+[sub_resource type="Resource" id="Resource_lxugr"]
+script = ExtResource("3_16g2g")
+color = 2
+description = "Blue cards cost you 1 resource less, of your choice."
+
+[resource]
+script = ExtResource("4_cfskf")
+id = &"hammurabi"
+title = "Hammurabi"
+art = ExtResource("1_2bmyl")
+cost = 2
+effects = Array[ExtResource("2_ap4xn")]([SubResource("Resource_lxugr")])

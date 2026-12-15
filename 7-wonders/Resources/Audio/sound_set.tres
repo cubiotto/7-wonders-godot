@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="SoundSet" format=3]
+
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-1.ogg" id="1_0j3n2"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-2.ogg" id="2_ihnwg"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-3.ogg" id="3_1kqku"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-4.ogg" id="4_aca77"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-5.ogg" id="5_67wxj"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-6.ogg" id="6_ae5nv"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-7.ogg" id="7_mwd47"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-slide-8.ogg" id="8_temp5"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-place-1.ogg" id="9_m5up3"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-place-2.ogg" id="10_7qtj1"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-place-3.ogg" id="11_ors2s"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-place-4.ogg" id="12_arc2s"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/doorClose_1.ogg" id="13_h4jgx"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/doorClose_2.ogg" id="14_m2426"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/doorClose_3.ogg" id="15_j3vpg"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/doorClose_4.ogg" id="16_yleuu"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-shove-1.ogg" id="17_a00nj"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-shove-2.ogg" id="18_qqseh"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-shove-3.ogg" id="19_eotwk"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_casino-audio/Audio/card-shove-4.ogg" id="20_jcq4y"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/handleCoins.ogg" id="21_weptw"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/handleCoins2.ogg" id="22_rso6b"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/drawKnife1.ogg" id="23_dlmdk"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/drawKnife2.ogg" id="24_fspny"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_rpg-audio/Audio/drawKnife3.ogg" id="25_3t5ft"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_ui-audio/Audio/click1.ogg" id="26_mb3c1"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_ui-audio/Audio/click2.ogg" id="27_1dp3k"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/kenney_ui-audio/Audio/click3.ogg" id="28_28d8p"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/Music/backgroundmusicmaster-ancient-histroy-445402.mp3" id="29_b4a0r"]
+[ext_resource type="Script" path="res://Scripts/Resources/sound_set.gd" id="30_rs1jf"]
+
+[resource]
+script = ExtResource("30_rs1jf")
+cues = {
+&"age_end": [ExtResource("23_dlmdk"), ExtResource("24_fspny"), ExtResource("25_3t5ft")],
+&"card_place": [ExtResource("9_m5up3"), ExtResource("10_7qtj1"), ExtResource("11_ors2s"), ExtResource("12_arc2s")],
+&"card_slide": [ExtResource("1_0j3n2"), ExtResource("2_ihnwg"), ExtResource("3_1kqku"), ExtResource("4_aca77"), ExtResource("5_67wxj"), ExtResource("6_ae5nv"), ExtResource("7_mwd47"), ExtResource("8_temp5")],
+&"click": [ExtResource("26_mb3c1"), ExtResource("27_1dp3k"), ExtResource("28_28d8p")],
+&"coins": [ExtResource("21_weptw"), ExtResource("22_rso6b")],
+&"sell": [ExtResource("17_a00nj"), ExtResource("18_qqseh"), ExtResource("19_eotwk"), ExtResource("20_jcq4y")],
+&"stage": [ExtResource("13_h4jgx"), ExtResource("14_m2426"), ExtResource("15_j3vpg"), ExtResource("16_yleuu")]
+}
+music = ExtResource("29_b4a0r")

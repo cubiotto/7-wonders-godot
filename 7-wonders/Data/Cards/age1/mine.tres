@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/MINE.jpg" id="1_wr4lu"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_4gw86"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_wip1k"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_waxv2"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_8qpl8"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_04mf0"]
+
+[sub_resource type="Resource" id="Resource_tglqk"]
+script = ExtResource("3_wip1k")
+coins = 1
+
+[sub_resource type="Resource" id="Resource_7ve2j"]
+script = ExtResource("2_4gw86")
+type = 2
+
+[sub_resource type="Resource" id="Resource_yvx4v"]
+script = ExtResource("2_4gw86")
+type = 1
+
+[sub_resource type="Resource" id="Resource_eyg7i"]
+script = ExtResource("5_8qpl8")
+mode = 1
+resources = Array[ExtResource("2_4gw86")]([SubResource("Resource_7ve2j"), SubResource("Resource_yvx4v")])
+description = "Produces 1 Stone or 1 Ore each turn, not both."
+
+[resource]
+script = ExtResource("6_04mf0")
+id = &"mine"
+title = "Mine"
+art = ExtResource("1_wr4lu")
+cost = SubResource("Resource_tglqk")
+copies_at_player_counts = Array[int]([6])
+effects = Array[ExtResource("4_waxv2")]([SubResource("Resource_eyg7i")])

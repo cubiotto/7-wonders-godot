@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/PANTHEON.jpg" id="1_h6aaq"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_41fhu"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_jmoho"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_1d068"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="5_oohql"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_gpk0u"]
+
+[sub_resource type="Resource" id="Resource_nnt16"]
+script = ExtResource("2_41fhu")
+amount = 2
+
+[sub_resource type="Resource" id="Resource_hu3dn"]
+script = ExtResource("2_41fhu")
+type = 1
+
+[sub_resource type="Resource" id="Resource_unb26"]
+script = ExtResource("2_41fhu")
+type = 4
+
+[sub_resource type="Resource" id="Resource_46snm"]
+script = ExtResource("2_41fhu")
+type = 5
+
+[sub_resource type="Resource" id="Resource_1y36s"]
+script = ExtResource("2_41fhu")
+type = 6
+
+[sub_resource type="Resource" id="Resource_bnvkd"]
+script = ExtResource("3_jmoho")
+resources = Array[ExtResource("2_41fhu")]([SubResource("Resource_nnt16"), SubResource("Resource_hu3dn"), SubResource("Resource_unb26"), SubResource("Resource_46snm"), SubResource("Resource_1y36s")])
+
+[sub_resource type="Resource" id="Resource_wqwrh"]
+script = ExtResource("5_oohql")
+points = 7
+description = "Grants 7 VP at the end of the game."
+
+[resource]
+script = ExtResource("6_gpk0u")
+id = &"pantheon"
+title = "Pantheon"
+age = 3
+color = 2
+art = ExtResource("1_h6aaq")
+cost = SubResource("Resource_bnvkd")
+chain_from = Array[StringName]([&"altar"])
+copies_at_player_counts = Array[int]([3, 6])
+effects = Array[ExtResource("4_1d068")]([SubResource("Resource_wqwrh")])

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_II/TRAINING_GROUND.jpg" id="1_es426"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_c4klo"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_u6eo0"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_2qlnx"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/shield_effect.gd" id="5_m2e4q"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_eenrw"]
+
+[sub_resource type="Resource" id="Resource_44gpc"]
+script = ExtResource("2_c4klo")
+type = 1
+amount = 2
+
+[sub_resource type="Resource" id="Resource_wlxdj"]
+script = ExtResource("2_c4klo")
+type = 3
+
+[sub_resource type="Resource" id="Resource_wax51"]
+script = ExtResource("3_u6eo0")
+resources = Array[ExtResource("2_c4klo")]([SubResource("Resource_44gpc"), SubResource("Resource_wlxdj")])
+
+[sub_resource type="Resource" id="Resource_nm2c7"]
+script = ExtResource("5_m2e4q")
+shields = 2
+description = "Grants 2 military shields."
+
+[resource]
+script = ExtResource("6_eenrw")
+id = &"training_ground"
+title = "Training Ground"
+age = 2
+color = 4
+art = ExtResource("1_es426")
+cost = SubResource("Resource_wax51")
+chains_to = Array[StringName]([&"circus"])
+copies_at_player_counts = Array[int]([4, 6, 7])
+effects = Array[ExtResource("4_2qlnx")]([SubResource("Resource_nm2c7")])

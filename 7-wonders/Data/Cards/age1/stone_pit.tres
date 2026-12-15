@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_I/STONE_PIT.jpg" id="1_jejc3"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_5nqg0"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_4s0og"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_3mm4r"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/produce_effect.gd" id="5_d8pwy"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_43783"]
+
+[sub_resource type="Resource" id="Resource_q3gsu"]
+script = ExtResource("3_4s0og")
+
+[sub_resource type="Resource" id="Resource_ofehh"]
+script = ExtResource("2_5nqg0")
+type = 2
+
+[sub_resource type="Resource" id="Resource_v4ns6"]
+script = ExtResource("5_d8pwy")
+resources = Array[ExtResource("2_5nqg0")]([SubResource("Resource_ofehh")])
+description = "Produces 1 Stone."
+
+[resource]
+script = ExtResource("6_43783")
+id = &"stone_pit"
+title = "Stone Pit"
+art = ExtResource("1_jejc3")
+cost = SubResource("Resource_q3gsu")
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_3mm4r")]([SubResource("Resource_v4ns6")])

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LeaderData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Leaders/CLEOPATRA.jpg" id="1_y4nfa"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="2_weo4c"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/victory_point_effect.gd" id="3_1uy8r"]
+[ext_resource type="Script" path="res://Scripts/Resources/leader_data.gd" id="4_0y5wn"]
+
+[sub_resource type="Resource" id="Resource_q0gww"]
+script = ExtResource("3_1uy8r")
+points = 5
+description = "5 victory points."
+
+[resource]
+script = ExtResource("4_0y5wn")
+id = &"cleopatra"
+title = "Cleopatra"
+art = ExtResource("1_y4nfa")
+cost = 4
+effects = Array[ExtResource("2_weo4c")]([SubResource("Resource_q0gww")])

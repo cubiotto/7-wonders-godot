@@ -1,0 +1,188 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/fit_panel.gd" id="fit_panel"]
+
+[ext_resource type="Script" path="res://Scripts/UI/online_screen.gd" id="1_online"]
+
+[node name="Online" type="Panel"]
+theme_type_variation = &"TableBackdrop"
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_online")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+script = ExtResource("fit_panel")
+theme_type_variation = &"ModalPanel"
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+theme_type_variation = &"Heading"
+layout_mode = 2
+text = "Play online"
+horizontal_alignment = 1
+
+[node name="ConnectBox" type="VBoxContainer" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AddressRow" type="HBoxContainer" parent="Center/Panel/Rows/ConnectBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AddressLabel" type="Label" parent="Center/Panel/Rows/ConnectBox/AddressRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Server"
+
+[node name="Address" type="LineEdit" parent="Center/Panel/Rows/ConnectBox/AddressRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+placeholder_text = "192.168.1.5 or host:port"
+
+[node name="PlayingAs" type="Label" parent="Center/Panel/Rows/ConnectBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ConnectButtons" type="HBoxContainer" parent="Center/Panel/Rows/ConnectBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="Back" type="Button" parent="Center/Panel/Rows/ConnectBox/ConnectButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "Back"
+
+[node name="Connect" type="Button" parent="Center/Panel/Rows/ConnectBox/ConnectButtons"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "Connect"
+
+[node name="ChooseBox" type="VBoxContainer" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CreateRow" type="HBoxContainer" parent="Center/Panel/Rows/ChooseBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Players" type="OptionButton" parent="Center/Panel/Rows/ChooseBox/CreateRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+
+[node name="Timer" type="OptionButton" parent="Center/Panel/Rows/ChooseBox/CreateRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+
+[node name="Leaders" type="CheckButton" parent="Center/Panel/Rows/ChooseBox/CreateRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Leaders"
+
+[node name="Create" type="Button" parent="Center/Panel/Rows/ChooseBox/CreateRow"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+text = "Create a table"
+
+[node name="JoinRow" type="HBoxContainer" parent="Center/Panel/Rows/ChooseBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CodeLabel" type="Label" parent="Center/Panel/Rows/ChooseBox/JoinRow"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Room code"
+
+[node name="Code" type="LineEdit" parent="Center/Panel/Rows/ChooseBox/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+placeholder_text = "KPRT"
+max_length = 4
+
+[node name="Join" type="Button" parent="Center/Panel/Rows/ChooseBox/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+text = "Join"
+
+[node name="ChooseButtons" type="HBoxContainer" parent="Center/Panel/Rows/ChooseBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="Disconnect" type="Button" parent="Center/Panel/Rows/ChooseBox/ChooseButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 56)
+layout_mode = 2
+text = "Disconnect"
+
+[node name="LobbyBox" type="VBoxContainer" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TableCode" type="Label" parent="Center/Panel/Rows/LobbyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Seats" type="VBoxContainer" parent="Center/Panel/Rows/LobbyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LobbyButtons" type="HBoxContainer" parent="Center/Panel/Rows/LobbyBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="Leave" type="Button" parent="Center/Panel/Rows/LobbyBox/LobbyButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "Leave"
+
+[node name="Start" type="Button" parent="Center/Panel/Rows/LobbyBox/LobbyButtons"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "Start"
+
+[node name="Message" type="Label" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3

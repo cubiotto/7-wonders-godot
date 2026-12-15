@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Cards/Age_III/ARENA.jpg" id="1_mc82x"]
+[ext_resource type="Script" path="res://Scripts/Resources/resource_amount.gd" id="2_pp180"]
+[ext_resource type="Script" path="res://Scripts/Resources/cost_data.gd" id="3_1axhr"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_effect.gd" id="4_8fcf1"]
+[ext_resource type="Script" path="res://Scripts/Resources/Effects/per_wonder_stage_score_effect.gd" id="5_snhkj"]
+[ext_resource type="Script" path="res://Scripts/Resources/card_data.gd" id="6_p2juu"]
+
+[sub_resource type="Resource" id="Resource_woa3x"]
+script = ExtResource("2_pp180")
+type = 2
+amount = 2
+
+[sub_resource type="Resource" id="Resource_xu1g1"]
+script = ExtResource("2_pp180")
+type = 1
+
+[sub_resource type="Resource" id="Resource_j3mmq"]
+script = ExtResource("3_1axhr")
+resources = Array[ExtResource("2_pp180")]([SubResource("Resource_woa3x"), SubResource("Resource_xu1g1")])
+
+[sub_resource type="Resource" id="Resource_mpl50"]
+script = ExtResource("5_snhkj")
+coins_per_stage = 3
+points_per_stage = 1
+description = "When built, grants 3 coins per wonder stage you have built. At the end of the game, 1 VP per wonder stage."
+
+[resource]
+script = ExtResource("6_p2juu")
+id = &"arena"
+title = "Arena"
+age = 3
+color = 3
+art = ExtResource("1_mc82x")
+cost = SubResource("Resource_j3mmq")
+chain_from = Array[StringName]([&"dispensary"])
+copies_at_player_counts = Array[int]([3, 5])
+effects = Array[ExtResource("4_8fcf1")]([SubResource("Resource_mpl50")])
